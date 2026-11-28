@@ -20,11 +20,12 @@
     "step": {
       "init": {
         "title": "Verversen en actualiteit",
-        "description": "Waarden zijn seconden. De optionele Weerinfo-sensor haalt US AQI-modeldata op bij Open-Meteo/CAMS. Hiervoor worden de openbare coördinaten van het gekozen meetstation verstuurd, nooit je thuislocatie. Gratis voor persoonlijk, niet-commercieel gebruik. De AQI is geen ILM-meting. Voeg een nieuwe integratievermelding toe om van station te wisselen.",
+        "description": "De optionele AQI- en pollensensoren gebruiken Open-Meteo/CAMS-modeldata. Hiervoor worden de openbare coördinaten van het gekozen meetstation verstuurd, nooit je thuislocatie. Gratis voor persoonlijk, niet-commercieel gebruik. Activeer alleen de gewenste opties. Pollen koppel je via de actie 'Export HaCasa pollen configuration' en HaCasa-instellingen > Importeren. Waarden voor interval en meetleeftijd zijn seconden.",
         "data": {
           "scan_interval": "Verversinterval (300–3600 seconden)",
           "max_age": "Maximale meetleeftijd (3600–86400 seconden)",
-          "weather_aqi": "US AQI voor HaCasa Weerinfo inschakelen (modeldata)"
+          "weather_aqi": "US AQI voor HaCasa Weerinfo inschakelen (modeldata)",
+          "pollen": "Pollen voor HaCasa Weerinfo inschakelen (modeldata)"
         }
       }
     }
@@ -36,6 +37,48 @@
       },
       "weather_aqi": {
         "name": "US AQI (model)"
+      },
+      "pollen_alder_level": {
+        "name": "Pollen els index (model)"
+      },
+      "pollen_alder_concentration": {
+        "name": "Pollen els concentratie (model)"
+      },
+      "pollen_birch_level": {
+        "name": "Pollen berk index (model)"
+      },
+      "pollen_birch_concentration": {
+        "name": "Pollen berk concentratie (model)"
+      },
+      "pollen_grass_level": {
+        "name": "Pollen gras index (model)"
+      },
+      "pollen_grass_concentration": {
+        "name": "Pollen gras concentratie (model)"
+      },
+      "pollen_mugwort_level": {
+        "name": "Pollen bijvoet index (model)"
+      },
+      "pollen_mugwort_concentration": {
+        "name": "Pollen bijvoet concentratie (model)"
+      },
+      "pollen_ragweed_level": {
+        "name": "Pollen ambrosia index (model)"
+      },
+      "pollen_ragweed_concentration": {
+        "name": "Pollen ambrosia concentratie (model)"
+      }
+    }
+  },
+  "services": {
+    "hacasa_pollen_config": {
+      "name": "HaCasa-pollenconfiguratie exporteren",
+      "description": "Geeft JSON terug voor HaCasa Instellingen > Importeren. Gebruikt de werkelijke entiteitsnamen en wijzigt je dashboard niet.",
+      "fields": {
+        "config_entry_id": {
+          "name": "ILM-station",
+          "description": "Kies het station waarvoor pollen is ingeschakeld."
+        }
       }
     }
   }

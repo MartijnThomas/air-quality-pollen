@@ -2,9 +2,15 @@
 
 Home Assistant custom integration voor openbare buitenluchtmetingen van het Regionaal Meetnet ILM2.0, via Eindhoven Open Data. Installatie en stationskeuze via de gebruikersinterface, zonder API-sleutel of YAML-configuratie.
 
-**Status:** versie 1.1.0. Deze repository kan als HACS custom repository worden toegevoegd. Een officiële HACS-listing is niet aangevraagd. Getest met Home Assistant 2026.10.4 / Python 3.14. Minimumversie: Home Assistant 2026.10.0.
+**Status:** versie 1.2.0. Deze repository kan als HACS custom repository worden toegevoegd. Een officiële HACS-listing is niet aangevraagd. Getest met Home Assistant 2026.10.4 / Python 3.14. Minimumversie: Home Assistant 2026.10.0.
 
-## Nieuw: luchtkwaliteit in HaCasa Weerinfo
+## Nieuw: pollen in HaCasa Weerinfo
+
+Versie 1.2.0 voegt optionele modelvoorspellingen voor **els, berk, gras, bijvoet en ambrosia** toe. Elk type heeft een dagelijkse concentratie en een HaCasa-index voor vandaag en morgen. Schakel pollen in via de integratieopties. Koppel de indexsensoren via de meegeleverde exportactie en HaCasa-configuratie-import; de fork detecteert standaard alleen DWD automatisch. Je hoeft geen bestanden naar het Home Assistant-bestandssysteem te kopiëren.
+
+**[Volg de volledige polleninstallatie en HaCasa-koppeling](docs/POLLEN_HACASA.md).** De pollensensoren zijn modeldata van Open-Meteo/CAMS. De 0–3-dashboardindices zijn transparant afgeleid van MeteoSwiss-daggrenzen, geen officiële DWD-index. Bij nul voor vandaag en morgen verbergt HaCasa de pollenregel bewust.
+
+## Luchtkwaliteit in HaCasa Weerinfo
 
 Werk de integratie bij via HACS en herstart Home Assistant. Open daarna **Instellingen → Apparaten & diensten → Regionaal Meetnet ILM Eindhoven → Configureer/Opties** bij je station. Zet **US AQI voor HaCasa Weerinfo inschakelen (modeldata)** aan en sla op. De configuratie wordt automatisch herladen.
 
@@ -12,7 +18,7 @@ Er verschijnt een extra apparaat **ILM [stationnummer] Weerinfo** met de sensor 
 
 **Bronverschil:** dit is regionale **Open-Meteo/CAMS-modeldata**, geen AQI gemeten door ILM of berekend uit één ILM-fijnstofwaarde. De ILM-concentraties blijven apart beschikbaar. Het aanvullende model wordt elk uur opgehaald en krijgt een eigen apparaat, bronvermelding, modeltijd en attribuut `data_type: model`. Een storing van deze extra bron schakelt de ILM-metingen niet uit. Ontbrekende of te oude AQI wordt niet als nul weergegeven.
 
-De optie staat standaard **uit**, ook bij bestaande installaties. Na inschakelen stuurt de integratie uitsluitend de **openbare coördinaten van het gekozen meetstation** naar Open-Meteo, nooit je Home Assistant-thuislocatie. Er wordt geen locatie hardgecodeerd of in de repository opgeslagen. Een sleutel is niet nodig voor persoonlijk, niet-commercieel gebruik. Zie [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api) en de [gebruiksvoorwaarden](https://open-meteo.com/en/terms). Deze uitbreiding voegt geen pollen toe.
+De optie staat standaard **uit**, ook bij bestaande installaties. Na inschakelen stuurt de integratie uitsluitend de **openbare coördinaten van het gekozen meetstation** naar Open-Meteo, nooit je Home Assistant-thuislocatie. Er wordt geen locatie hardgecodeerd of in de repository opgeslagen. Een sleutel is niet nodig voor persoonlijk, niet-commercieel gebruik. Zie [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api) en de [gebruiksvoorwaarden](https://open-meteo.com/en/terms). Pollen kan vanaf versie 1.2.0 onafhankelijk worden ingeschakeld.
 
 ## Installeren vanuit deze download
 
@@ -46,6 +52,8 @@ Wanneer de catalogus niet bereikbaar is, blijft er een invoerveld voor een numer
 | UFP | geen passende standaardklasse | particles/cm³ |
 | Meettijd | `timestamp` (diagnostiek) | tijdstip |
 | US AQI (model), optioneel | `aqi` | index zonder eenheid |
+| Pollenconcentratie, vijf soorten, optioneel | geen | grains/m³ (daggemiddelde) |
+| Pollenindex, vijf soorten, optioneel | geen | schaal 0–3 met `state_tomorrow` |
 
 Alle ILM-meetentiteiten zijn via de device registry gegroepeerd onder **ILM [stationnummer]**. De optionele AQI krijgt een gekoppeld, afzonderlijk Weerinfo-apparaat om de bron duidelijk te onderscheiden. Concentraties gebruiken `state_class: measurement` voor geschiedenis en langetermijnstatistieken. Stationnummer en meetsoort vormen de stabiele unieke identificatie. Coördinaten veranderen volgens de bron soms door GPS; ze bepalen daarom nooit de apparaatidentiteit.
 
@@ -130,7 +138,7 @@ Geen data: controleer internet/DNS, de bron-API en de meettijd. Een station kan 
 
 ## Licentie en bronvermelding
 
-De optionele AQI-modeldata hebben als aanvullende bron **Open-Meteo / CAMS ENSEMBLE**, onder [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). De gratis API is uitsluitend voor niet-commercieel gebruik, waaronder persoonlijke thuisautomatisering. Bron: [Open-Meteo Air Quality](https://open-meteo.com/en/docs/air-quality-api).
+De optionele AQI- en pollenmodeldata hebben als aanvullende bron **Open-Meteo / CAMS ENSEMBLE**, onder [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). De gratis API is uitsluitend voor niet-commercieel gebruik, waaronder persoonlijke thuisautomatisering. Bron: [Open-Meteo Air Quality](https://open-meteo.com/en/docs/air-quality-api).
 
 De integratiecode valt onder de [MIT-licentie](LICENSE). De meetdata en datasetmetadata zijn van **TNO / Gemeente Eindhoven** en hebben een afzonderlijke **CC BY-SA 4.0**-licentie volgens Eindhoven Open Data. De meetvoorbeelden in deze documentatie vallen onder die datalicentie; ze zijn geselecteerd en geformatteerd uit de bron. Bronvermelding en licentie moeten behouden blijven bij hergebruik. Er is geen affiliatie met Home Assistant, HACS, HaCasa, TNO of de gemeente.
 

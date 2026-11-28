@@ -2,14 +2,16 @@
 
 Uitgevoerd op 28 november 2026 op macOS met Python 3.14.7, Home Assistant 2026.10.4 en pytest-homeassistant-custom-component 0.13.375.
 
-- **64 tests geslaagd** voor versie 1.1.0.
-- Gemeten dekking van `custom_components.ilm_eindhoven`: **97%** (314 statements, 9 niet uitgevoerd). De nieuwe AQI-module heeft 100% statementdekking.
+- **89 tests geslaagd** voor versie 1.2.0.
+- Gemeten dekking van `custom_components.ilm_eindhoven`: **97%** (469 statements, 13 niet uitgevoerd). De nieuwe AQI-module heeft 100% statementdekking.
 - Ruff-codecontrole en formatteringscontrole geslaagd.
 - Alle vijf JSON-bestanden geldig; Engelse vertaling gelijk aan `strings.json`.
 - Testnetwerk geblokkeerd met pytest-socket; API-responsen worden gecontroleerd gesimuleerd.
 - Afzonderlijke echte live API-test van de gebouwde client geslaagd: 21 stations en een actuele meetrij voor een gekozen station; zie `API_VALIDATION.md`.
 
 ## Functioneel gecontroleerd
+
+Nieuw in 1.2.0: pollenniveaus per soort, nul en ontbrekende data, daggemiddelden in plaats van piekwaarden, volledige kalenderdagen van 23/24/25 uur, verkeerd schema, ontbrekende morgenvoorspelling, standaard uit zonder API-call, bronstoringen en herstel, privacy van requests en een read-only HaCasa-export met werkelijke (ook hernoemde) sensor-ID's. De daadwerkelijke forkfuncties `outsideSources`, `pollenToday` en `POLLEN_WORD` zijn daarnaast uitgevoerd met 0–3-indices en `state_tomorrow`; de expliciete selectie werkt en nul/ontbrekende data worden door de fork verborgen.
 
 Nieuw in 1.1.0: de optionele AQI-sensor voldoet aan de `device_class: aqi`-filter van de gebruikte HaCasa-fork. Gecontroleerd zijn US AQI-eenheden, expliciete modelbron, brondata zonder nulvervanging bij fouten, te oude/toekomstige data, nul als geldige index, standaard uit zonder extra API-verzoeken, uitsluitend openbare stationscoördinaten in een ingeschakeld verzoek, aparte diagnostiek zonder coördinaten, modelstoringen die ILM niet beïnvloeden, herstel, unload en inschakelen vanuit een bestaande configuratie.
 

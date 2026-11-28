@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 1.2.0
+
+- Optionele pollenmodeldata voor els, berk, gras, bijvoet en ambrosia.
+- Aparte daggemiddelde concentraties en 0–3-dashboardindices voor vandaag en morgen. Indexgrenzen zijn afgeleid van MeteoSwiss en expliciet gedocumenteerd.
+- HaCasa-exportactie met werkelijke sensor-ID's voor de bestaande configuratie-import van de fork. Geen aanpassing of nagebootst DWD-platform nodig.
+- Standaard uit. Openbare stationcoördinaten, afzonderlijke storingsafhandeling en strenge validatie zonder ontbrekende gegevens naar nul om te zetten.
+- Tests voor soortgrenzen, volledige lokale dagen, zomertijd, storingen, export met hernoemde sensoren en de echte pollenfuncties uit de fork.
+
 ## 1.1.0
 
 - Optionele sensor **US AQI (model)** voor HaCasa **Weerinfo: luchtkwaliteit**.

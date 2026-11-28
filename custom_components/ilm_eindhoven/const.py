@@ -2,6 +2,7 @@
 
 DOMAIN = "ilm_eindhoven"
 CONF_WEATHER_AQI = "weather_aqi"
+CONF_POLLEN = "pollen"
 AQI_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 NAME = "Regionaal Meetnet ILM Eindhoven"
 DATASET = "real-time-fijnstof-monitoring"

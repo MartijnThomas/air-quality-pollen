@@ -13,6 +13,7 @@ from .api import ILMClient, ILMError, measurement, station_id
 from .const import (
     CONF_INTERVAL,
     CONF_MAX_AGE,
+    CONF_POLLEN,
     CONF_STATION,
     CONF_WEATHER_AQI,
     DEFAULT_INTERVAL,
@@ -129,6 +130,9 @@ class ILMOptionsFlow(config_entries.OptionsFlow):
                     vol.Optional(
                         CONF_WEATHER_AQI,
                         default=self.config_entry.options.get(CONF_WEATHER_AQI, False),
+                    ): bool,
+                    vol.Optional(
+                        CONF_POLLEN, default=self.config_entry.options.get(CONF_POLLEN, False)
                     ): bool,
                     vol.Required(
                         CONF_INTERVAL,

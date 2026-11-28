@@ -33,6 +33,14 @@ De door veldmetadata genoemde locatiecatalogus `locaties-airboxen` antwoordde HT
 
 Na implementatie is de daadwerkelijke `ILMClient` met een echte aiohttp-sessie opnieuw tegen de bron uitgevoerd. Stationsontdekking vond 21 stations. Een vaste stationsquery leverde inmiddels een nieuwe rij van **17:00 UTC (18:00 CET)**. Daarmee is ook gezien dat de bron tijdens de uitvoering verder is bijgewerkt. De gebruikte persoonlijke stationsselectie wordt niet gepubliceerd.
 
+## Aanvulling versie 1.2.0: pollen
+
+De live API is met de vijf gebruikte pollenvariabelen en `timeformat=unixtime`, een lokale tijdzone en `forecast_days=3` gecontroleerd. `hourly_units` levert `grains/m³` en de tijdreeksen bevatten uurwaarden. De gebouwde client verwerkt volledige lokale kalenderdagen voor vandaag en morgen. Geldige nulwaarden worden behouden; ontbrekende uren of nullwaarden worden niet tot nul gereduceerd.
+
+De HaCasa-fork gebruikt automatisch het platform `dwd_pollenflug`, maar ondersteunt een expliciete `outPollen`-lijst. Haar `pollenToday` leest `state_tomorrow` en haar classificatie verwacht waarden op schaal 0–3. De integratie biedt hiervoor een read-only configuratie-export, die via de bestaande HaCasa-import kan worden samengevoegd. De echte functies uit de fork zijn afzonderlijk uitgevoerd met deze vorm van data; dat is geen visuele test van een actieve installatie.
+
+De concentraties zijn CAMS-modeldata. Dashboardindices zijn afgeleid van [MeteoSwiss-grenzen voor dagelijkse gemiddelden](https://www.meteoswiss.admin.ch/dam/jcr:43b4f361-8bc1-4af7-a232-c126de0f2f80/Belastungsklassen-der-allergenen-Pollenarten_E.pdf), met hoog/zeer hoog samengevoegd. Deze indices worden niet als DWD- of Nederlandse gezondheidsindex aangeduid.
+
 ## Home Assistant en HaCasa
 
 ### Aanvulling versie 1.1.0

@@ -29,6 +29,7 @@ class ILMCoordinator(DataUpdateCoordinator):
         self.max_age = entry.options.get(CONF_MAX_AGE, DEFAULT_MAX_AGE)
         self.client = ILMClient(async_get_clientsession(hass))
         self.weather_coordinator = None
+        self.pollen_coordinator = None
         super().__init__(
             hass,
             _LOGGER,
