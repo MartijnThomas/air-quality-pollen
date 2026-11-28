@@ -1,0 +1,51 @@
+# Live verificatie op 28 november 2026
+
+Gecontroleerd via rechtstreekse HTTPS GET-verzoeken op 28 november 2026, rond 16:50–16:58 UTC (17:50–17:58 CET). Dit is een tijdgebonden waarneming, geen belofte dat het schema of netwerk permanent hetzelfde blijft.
+
+## API en schema
+
+Basis: `https://data.eindhoven.nl/api/explore/v2.1/catalog/datasets/real-time-fijnstof-monitoring`.
+
+- Metadata: GET van de basis-URL, HTTP 200.
+- Meetrijen: GET `/records?limit=100&offset=0&order_by=lossetimestamps_timestamp%20DESC`, daarna offset 100 en 200, HTTP 200. Responsen: 100 + 100 + 12 rijen; `total_count: 212`; 21 unieke `location`-waarden.
+- Nieuwste tijd: `2026-11-28T16:00:01+00:00` voor sommige stations.
+- Metadata `data_processed` / `modified`: `2026-11-28T16:01:15+00:00`.
+- Metadata: elk uur verversen, per station de 10 recentste metingen; GPS kan ontbreken of fluctueren en een ontbrekende GPS kan een station geheel uit deze feed laten verdwijnen. De waargenomen aantallen kunnen hiervan afwijken tijdens updates.
+
+| Veld | Schematype | Gebruik |
+| --- | --- | --- |
+| `location` | int | stabiel stationnummer |
+| `lossetimestamps_timestamp` | datetime | meettijd met tijdzone |
+| `pm1`, `pm25`, `pm10`, `no2` | double, nullable | µg/m³ |
+| `ufp` | double, nullable | aantal deeltjes/cm³ |
+| `latitude`, `longitude` | text | converteren naar float voor afstand |
+| `geopoint` | geo_point_2d | object met `lat` / `lon` |
+
+Er is geen API-key gebruikt. De implementatie bevraagt een vast station met `where=location = <gekozen stationnummer>`, `order_by=lossetimestamps_timestamp DESC`, `limit=1`. Het stationnummer wordt eerst strikt naar een positief integer genormaliseerd. Er is geen ruimtelijke SQL-expressie of getemplateerde datumfilter nodig. De schema-validatie en actualiteitstoets gebeuren lokaal.
+
+## Stationsselectie en privacy
+
+De volledige beschikbare feed is onderzocht. De integratie haalt stationcoördinaten live op; afstandsberekeningen gebruiken uitsluitend lokaal de Home Assistant-thuislocatie. Er staan geen woonadres, thuiscoördinaten of persoonlijke stationkeuze in deze repository. Tests gebruiken synthetische coördinaten en stationnummers.
+
+De door veldmetadata genoemde locatiecatalogus `locaties-airboxen` antwoordde HTTP 404. Daarom worden geen ongetoetste stationsnamen of classificaties gebruikt.
+
+## Aanvullende live test van de gebouwde client
+
+Na implementatie is de daadwerkelijke `ILMClient` met een echte aiohttp-sessie opnieuw tegen de bron uitgevoerd. Stationsontdekking vond 21 stations. Een vaste stationsquery leverde inmiddels een nieuwe rij van **17:00 UTC (18:00 CET)**. Daarmee is ook gezien dat de bron tijdens de uitvoering verder is bijgewerkt. De gebruikte persoonlijke stationsselectie wordt niet gepubliceerd.
+
+## Home Assistant en HaCasa
+
+- De [Home Assistant Air quality-documentatie](https://www.home-assistant.io/integrations/air_quality/) beschrijft sensorgebaseerde triggers en voorwaarden en noemt het een building block.
+- De [ontwikkelaarsdocumentatie](https://contributors.home-assistant.io/core/entities/air-quality/) markeert de oude `AirQualityEntity` als deprecated en beveelt losse sensoren met device classes aan.
+- De daadwerkelijk geïnstalleerde testversie Home Assistant 2026.10.4 bevat `air_quality/trigger.py`, `condition.py`, de PM25-drempeltrigger en overeenkomende sensordeviceclasses. Een echte automatisering met `air_quality.pm25_crossed_threshold` en `air_quality.is_pm25_value` is tegen de door de integratie geregistreerde sensor uitgevoerd: een update van 33.69 naar 40.0 overschreed de ingestelde drempel 35 en voerde de actie precies eenmaal uit.
+- [HaCasa `src/model.js`](https://github.com/damianeickhoff/HaCasa/blob/70795463b4da5bb652f3b2081269c8c53177c82c/src/model.js), gecontroleerde commit `70795463b4da5bb652f3b2081269c8c53177c82c`: `AIR` bevat `pm1`, `pm25`, `pm10`, `nitrogen_dioxide`; `entitiesByArea` gebruikt entity area of device area; diagnostische en verborgen entiteiten worden overgeslagen. De verspreide `dist/hacasa-nova.js` bevat dezelfde klasselijst. Dit onderbouwt broncodecompatibiliteit. Een visuele test in een actieve HaCasa-installatie is niet uitgevoerd.
+
+## Reproduceren
+
+```sh
+curl --get 'https://data.eindhoven.nl/api/explore/v2.1/catalog/datasets/real-time-fijnstof-monitoring/records' \
+    --data-urlencode 'order_by=lossetimestamps_timestamp DESC' \
+  --data-urlencode 'limit=1'
+```
+
+Brondata: TNO / Gemeente Eindhoven, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Meetvoorbeelden zijn geselecteerd uit de openbare dataset; afstanden zijn daaruit berekend. Deze documentatie en daarin opgenomen meetvoorbeelden mogen als data-afgeleide onder CC BY-SA 4.0 worden hergebruikt. De programmatuur zelf heeft een MIT-licentie.

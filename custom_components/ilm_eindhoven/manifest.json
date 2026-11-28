@@ -1,0 +1,12 @@
+{
+  "domain": "ilm_eindhoven",
+  "name": "Regionaal Meetnet ILM Eindhoven",
+  "codeowners": ["@MartijnThomas"],
+  "config_flow": true,
+  "documentation": "https://github.com/MartijnThomas/ilm-eindhoven",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/MartijnThomas/ilm-eindhoven/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose an ILM station",
+        "description": "Distances use your Home Assistant home location. The closest station with recent measurements is preselected. Confirm it or choose another. This is a regional outdoor measurement, not a measurement at your house. If discovery fails, enter a numeric station ID and retry.",
+        "data": {"station": "Measuring station"}
+      }
+    },
+    "error": {"cannot_connect": "Unable to get recent valid measurements. Check your connection and the selected station (maximum age: 3 hours)."},
+    "abort": {"already_configured": "This station is already configured."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling and freshness",
+        "description": "Values are seconds. Default polling: 900; maximum measurement age: 10800. To switch station, add another integration entry.",
+        "data": {"scan_interval": "Polling interval (300–3600 seconds)", "max_age": "Maximum measurement age (3600–86400 seconds)"}
+      }
+    }
+  },
+  "entity": {"sensor": {"measurement_time": {"name": "Measurement time"}}}
+}

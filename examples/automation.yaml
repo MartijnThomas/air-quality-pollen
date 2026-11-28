@@ -1,0 +1,17 @@
+alias: ILM voorbeeldmelding bij hoge PM2.5
+description: Vervang de entity_id door die van jouw gekozen station. Voorbeelddrempel.
+triggers:
+  - trigger: air_quality.pm25_crossed_threshold
+    target:
+      entity_id: sensor.ilm_1001_pm2_5
+    options:
+      threshold:
+        type: above
+        value:
+          number: 25
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Buitenlucht ILM
+      message: De ingestelde PM2.5-voorbeelddrempel is overschreden.
+mode: single
