@@ -23,6 +23,6 @@ Een echte Home Assistant-automatisering met `air_quality.pm25_crossed_threshold`
 
 Een visuele controle in de Home Assistant- en HaCasa-installatie van de gebruiker is niet uitgevoerd. HaCasa-compatibiliteit is gecontroleerd aan de openbare broncode op de in het API-verslag genoemde commit.
 
-De GitHub Actions-workflows voor hassfest en HACS zijn meegeleverd, maar niet in een gepubliceerde repository uitgevoerd. De Brands-controle is voor custom-repositoryontwikkeling expliciet overgeslagen en moet voor een standaardlisting alsnog slagen.
+De GitHub Actions-controles voor **hassfest en HACS zijn geslaagd** op de gepubliceerde repository. Zie [de validatierun](https://github.com/MartijnThomas/ilm-eindhoven/actions/runs/46168854311). De Brands-controle is voor custom-repositoryontwikkeling expliciet overgeslagen en moet voor een standaardlisting alsnog slagen.
 
 Een officiële HACS-listing is niet aangevraagd. Compatibiliteit met andere Home Assistant-versies is niet als getest voorgesteld.
