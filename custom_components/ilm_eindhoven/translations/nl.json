@@ -4,20 +4,39 @@
       "user": {
         "title": "Kies een ILM-meetstation",
         "description": "Afstanden gebruiken de thuislocatie van Home Assistant. Het dichtstbijzijnde station met recente metingen staat voorgeselecteerd. Bevestig dit of kies een ander. Dit is een regionale buitenmeting, geen meting aan je woning. Werkt de stationslijst niet? Vul een numeriek stationnummer in en probeer opnieuw.",
-        "data": {"station": "Meetstation"}
+        "data": {
+          "station": "Meetstation"
+        }
       }
     },
-    "error": {"cannot_connect": "Geen recente geldige metingen ontvangen. Controleer je verbinding en het gekozen station (maximaal 3 uur oud)."},
-    "abort": {"already_configured": "Dit station is al ingesteld."}
+    "error": {
+      "cannot_connect": "Geen recente geldige metingen ontvangen. Controleer je verbinding en het gekozen station (maximaal 3 uur oud)."
+    },
+    "abort": {
+      "already_configured": "Dit station is al ingesteld."
+    }
   },
   "options": {
     "step": {
       "init": {
         "title": "Verversen en actualiteit",
-        "description": "Waarden zijn seconden. Standaard elke 900 seconden ophalen; metingen maximaal 10800 seconden oud. Voeg een nieuwe integratievermelding toe om van station te wisselen.",
-        "data": {"scan_interval": "Verversinterval (300–3600 seconden)", "max_age": "Maximale meetleeftijd (3600–86400 seconden)"}
+        "description": "Waarden zijn seconden. De optionele Weerinfo-sensor haalt US AQI-modeldata op bij Open-Meteo/CAMS. Hiervoor worden de openbare coördinaten van het gekozen meetstation verstuurd, nooit je thuislocatie. Gratis voor persoonlijk, niet-commercieel gebruik. De AQI is geen ILM-meting. Voeg een nieuwe integratievermelding toe om van station te wisselen.",
+        "data": {
+          "scan_interval": "Verversinterval (300–3600 seconden)",
+          "max_age": "Maximale meetleeftijd (3600–86400 seconden)",
+          "weather_aqi": "US AQI voor HaCasa Weerinfo inschakelen (modeldata)"
+        }
       }
     }
   },
-  "entity": {"sensor": {"measurement_time": {"name": "Meettijd"}}}
+  "entity": {
+    "sensor": {
+      "measurement_time": {
+        "name": "Meettijd"
+      },
+      "weather_aqi": {
+        "name": "US AQI (model)"
+      }
+    }
+  }
 }

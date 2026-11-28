@@ -60,6 +60,7 @@ class ILMClient:
 
     def __init__(self, session: aiohttp.ClientSession) -> None:
         self.session = session
+        self.station_coordinates: tuple[float, float] | None = None
 
     async def _records(self, params: dict[str, Any]) -> dict[str, Any]:
         try:
@@ -117,4 +118,17 @@ class ILMClient:
             raise ILMError("Measurement is stale or in the future")
         if all(result[key] is None for key in POLLUTANTS):
             raise ILMError("Measurement has no valid pollutants")
+        self.station_coordinates = None
+        record = payload["results"][0]
+        try:
+            latitude, longitude = float(record["latitude"]), float(record["longitude"])
+            if (
+                not isinstance(record["latitude"], bool)
+                and not isinstance(record["longitude"], bool)
+                and -90 <= latitude <= 90
+                and -180 <= longitude <= 180
+            ):
+                self.station_coordinates = (latitude, longitude)
+        except KeyError, TypeError, ValueError, OverflowError:
+            pass
         return result

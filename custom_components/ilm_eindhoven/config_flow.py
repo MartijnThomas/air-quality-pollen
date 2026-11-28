@@ -14,6 +14,7 @@ from .const import (
     CONF_INTERVAL,
     CONF_MAX_AGE,
     CONF_STATION,
+    CONF_WEATHER_AQI,
     DEFAULT_INTERVAL,
     DEFAULT_MAX_AGE,
     DOMAIN,
@@ -125,6 +126,10 @@ class ILMOptionsFlow(config_entries.OptionsFlow):
             step_id="init",
             data_schema=vol.Schema(
                 {
+                    vol.Optional(
+                        CONF_WEATHER_AQI,
+                        default=self.config_entry.options.get(CONF_WEATHER_AQI, False),
+                    ): bool,
                     vol.Required(
                         CONF_INTERVAL,
                         default=self.config_entry.options.get(CONF_INTERVAL, DEFAULT_INTERVAL),

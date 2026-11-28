@@ -14,6 +14,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
 from .const import DATA_URL, DOMAIN
+from .weather_aqi import WeatherAQISensor
 
 SENSORS = (
     SensorEntityDescription(key="pm1", name="PM1", device_class=SensorDeviceClass.PM1),
@@ -32,6 +33,8 @@ SENSORS = (
 
 async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities(ILMSensor(entry.runtime_data, description) for description in SENSORS)
+    if entry.runtime_data.weather_coordinator is not None:
+        async_add_entities([WeatherAQISensor(entry.runtime_data.weather_coordinator)])
 
 
 class ILMSensor(CoordinatorEntity, SensorEntity):

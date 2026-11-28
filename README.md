@@ -2,7 +2,17 @@
 
 Home Assistant custom integration voor openbare buitenluchtmetingen van het Regionaal Meetnet ILM2.0, via Eindhoven Open Data. Installatie en stationskeuze via de gebruikersinterface, zonder API-sleutel of YAML-configuratie.
 
-**Status:** versie 1.0.0. Deze repository kan als HACS custom repository worden toegevoegd. Een officiële HACS-listing is niet aangevraagd. Getest met Home Assistant 2026.10.4 / Python 3.14. Minimumversie: Home Assistant 2026.10.0.
+**Status:** versie 1.1.0. Deze repository kan als HACS custom repository worden toegevoegd. Een officiële HACS-listing is niet aangevraagd. Getest met Home Assistant 2026.10.4 / Python 3.14. Minimumversie: Home Assistant 2026.10.0.
+
+## Nieuw: luchtkwaliteit in HaCasa Weerinfo
+
+Werk de integratie bij via HACS en herstart Home Assistant. Open daarna **Instellingen → Apparaten & diensten → Regionaal Meetnet ILM Eindhoven → Configureer/Opties** bij je station. Zet **US AQI voor HaCasa Weerinfo inschakelen (modeldata)** aan en sla op. De configuratie wordt automatisch herladen.
+
+Er verschijnt een extra apparaat **ILM [stationnummer] Weerinfo** met de sensor **US AQI (model)**. Kies die in HaCasa bij **Weerinfo: luchtkwaliteit**. De sensor heeft `device_class: aqi` en gebruikt de Amerikaanse AQI-schaal waarop de betreffende HaCasa-fork haar beoordelingen baseert. Dit vereist geen aanpassing van HaCasa, geen YAML en geen herinstallatie van het ILM-station. Verschijnt de nieuwe keuze niet meteen, vernieuw dan je dashboardpagina.
+
+**Bronverschil:** dit is regionale **Open-Meteo/CAMS-modeldata**, geen AQI gemeten door ILM of berekend uit één ILM-fijnstofwaarde. De ILM-concentraties blijven apart beschikbaar. Het aanvullende model wordt elk uur opgehaald en krijgt een eigen apparaat, bronvermelding, modeltijd en attribuut `data_type: model`. Een storing van deze extra bron schakelt de ILM-metingen niet uit. Ontbrekende of te oude AQI wordt niet als nul weergegeven.
+
+De optie staat standaard **uit**, ook bij bestaande installaties. Na inschakelen stuurt de integratie uitsluitend de **openbare coördinaten van het gekozen meetstation** naar Open-Meteo, nooit je Home Assistant-thuislocatie. Er wordt geen locatie hardgecodeerd of in de repository opgeslagen. Een sleutel is niet nodig voor persoonlijk, niet-commercieel gebruik. Zie [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api) en de [gebruiksvoorwaarden](https://open-meteo.com/en/terms). Deze uitbreiding voegt geen pollen toe.
 
 ## Installeren vanuit deze download
 
@@ -35,8 +45,9 @@ Wanneer de catalogus niet bereikbaar is, blijft er een invoerveld voor een numer
 | NO₂ | `nitrogen_dioxide` | µg/m³ |
 | UFP | geen passende standaardklasse | particles/cm³ |
 | Meettijd | `timestamp` (diagnostiek) | tijdstip |
+| US AQI (model), optioneel | `aqi` | index zonder eenheid |
 
-Alle entiteiten zijn via de device registry gegroepeerd onder **ILM [stationnummer]**. Concentraties gebruiken `state_class: measurement` voor geschiedenis en langetermijnstatistieken. Stationnummer en meetsoort vormen de stabiele unieke identificatie. Coördinaten veranderen volgens de bron soms door GPS; ze bepalen daarom nooit de apparaatidentiteit.
+Alle ILM-meetentiteiten zijn via de device registry gegroepeerd onder **ILM [stationnummer]**. De optionele AQI krijgt een gekoppeld, afzonderlijk Weerinfo-apparaat om de bron duidelijk te onderscheiden. Concentraties gebruiken `state_class: measurement` voor geschiedenis en langetermijnstatistieken. Stationnummer en meetsoort vormen de stabiele unieke identificatie. Coördinaten veranderen volgens de bron soms door GPS; ze bepalen daarom nooit de apparaatidentiteit.
 
 UFP is een **deeltjesaantal**, geen PM1-massaconcentratie. Veel stations leveren geen UFP; de bijbehorende entiteit is dan niet beschikbaar. De API levert geen AQI, CO₂, ozon of eigen gezondheidsclassificatie. Die worden niet verzonnen of berekend uit losse uurwaarden.
 
@@ -118,6 +129,8 @@ Download diagnostiek via de integratie in Apparaten & diensten. De uitvoer bevat
 Geen data: controleer internet/DNS, de bron-API en de meettijd. Een station kan uit de feed verdwijnen als GPS ontbreekt. Geen HaCasa-kaart: controleer gebiedstoewijzing, zichtbaarheid en device class. Een sensor met `unavailable` wordt niet opgelost door een ontbrekende waarde naar nul om te zetten. Na migratie kun je oude REST-sensoren en hun dubbele kaarten verwijderen; geschiedenis wordt niet automatisch van oude REST-entiteiten overgezet.
 
 ## Licentie en bronvermelding
+
+De optionele AQI-modeldata hebben als aanvullende bron **Open-Meteo / CAMS ENSEMBLE**, onder [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). De gratis API is uitsluitend voor niet-commercieel gebruik, waaronder persoonlijke thuisautomatisering. Bron: [Open-Meteo Air Quality](https://open-meteo.com/en/docs/air-quality-api).
 
 De integratiecode valt onder de [MIT-licentie](LICENSE). De meetdata en datasetmetadata zijn van **TNO / Gemeente Eindhoven** en hebben een afzonderlijke **CC BY-SA 4.0**-licentie volgens Eindhoven Open Data. De meetvoorbeelden in deze documentatie vallen onder die datalicentie; ze zijn geselecteerd en geformatteerd uit de bron. Bronvermelding en licentie moeten behouden blijven bij hergebruik. Er is geen affiliatie met Home Assistant, HACS, HaCasa, TNO of de gemeente.
 

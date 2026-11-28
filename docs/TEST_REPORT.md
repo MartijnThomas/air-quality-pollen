@@ -2,14 +2,18 @@
 
 Uitgevoerd op 28 november 2026 op macOS met Python 3.14.7, Home Assistant 2026.10.4 en pytest-homeassistant-custom-component 0.13.375.
 
-- **44 tests geslaagd**.
-- Gemeten dekking van `custom_components.ilm_eindhoven`: **97%** (218 statements, 7 niet uitgevoerd).
+- **64 tests geslaagd** voor versie 1.1.0.
+- Gemeten dekking van `custom_components.ilm_eindhoven`: **97%** (314 statements, 9 niet uitgevoerd). De nieuwe AQI-module heeft 100% statementdekking.
 - Ruff-codecontrole en formatteringscontrole geslaagd.
 - Alle vijf JSON-bestanden geldig; Engelse vertaling gelijk aan `strings.json`.
 - Testnetwerk geblokkeerd met pytest-socket; API-responsen worden gecontroleerd gesimuleerd.
 - Afzonderlijke echte live API-test van de gebouwde client geslaagd: 21 stations en een actuele meetrij voor een gekozen station; zie `API_VALIDATION.md`.
 
 ## Functioneel gecontroleerd
+
+Nieuw in 1.1.0: de optionele AQI-sensor voldoet aan de `device_class: aqi`-filter van de gebruikte HaCasa-fork. Gecontroleerd zijn US AQI-eenheden, expliciete modelbron, brondata zonder nulvervanging bij fouten, te oude/toekomstige data, nul als geldige index, standaard uit zonder extra API-verzoeken, uitsluitend openbare stationscoördinaten in een ingeschakeld verzoek, aparte diagnostiek zonder coördinaten, modelstoringen die ILM niet beïnvloeden, herstel, unload en inschakelen vanuit een bestaande configuratie.
+
+De nieuwe AQI-client is ook rechtstreeks live getest. De actuele respons werd geaccepteerd als US AQI met een expliciet modeltijdstip. De HaCasa-weergave is niet visueel in de installatie van de gebruiker getest.
 
 API-query voor een vast station, paginering, numerieke nul, null, ongeldige getallen, ontbrekende tijdzone, schemafouten, HTTP 429, verbindingsfouten, timeouts, verlopen/toekomstige meettijd, verkeerd station en geheel ontbrekende metingen.
 

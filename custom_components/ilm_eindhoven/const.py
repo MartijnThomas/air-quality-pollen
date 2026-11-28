@@ -1,6 +1,8 @@
 """Constants for Regionaal Meetnet ILM Eindhoven."""
 
 DOMAIN = "ilm_eindhoven"
+CONF_WEATHER_AQI = "weather_aqi"
+AQI_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 NAME = "Regionaal Meetnet ILM Eindhoven"
 DATASET = "real-time-fijnstof-monitoring"
 API_URL = f"https://data.eindhoven.nl/api/explore/v2.1/catalog/datasets/{DATASET}/records"

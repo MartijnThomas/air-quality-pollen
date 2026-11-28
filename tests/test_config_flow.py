@@ -61,7 +61,7 @@ async def test_options(hass, entry):
         result["flow_id"], {"scan_interval": 600, "max_age": 7200}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert entry.options == {"scan_interval": 600, "max_age": 7200}
+    assert entry.options == {"scan_interval": 600, "max_age": 7200, "weather_aqi": False}
 
 
 def test_distance(row):

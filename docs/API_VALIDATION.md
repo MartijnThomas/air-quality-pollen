@@ -35,6 +35,14 @@ Na implementatie is de daadwerkelijke `ILMClient` met een echte aiohttp-sessie o
 
 ## Home Assistant en HaCasa
 
+### Aanvulling versie 1.1.0
+
+De gebruikte fork filtert in `src/settings.js` het veld **Weerinfo: luchtkwaliteit** op `device_class === "aqi"`. In `src/outside.js` gebruikt zij grenzen 50, 100 en 150 voor de getoonde kwalificatie. Gecontroleerde fork: [coasting24/HaCasa](https://github.com/coasting24/HaCasa/tree/2490762b28c56f0ba94804d95b565207e24c65f9). Daarom levert de optionele uitbreiding de US AQI-schaal, niet de afwijkende Europese index en geen hernoemde fijnstofconcentratie.
+
+De live [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api) is gecontroleerd met `current=us_aqi`, `timeformat=unixtime`, `timezone=GMT` en `domains=cams_europe`. Respons: HTTP 200, `current_units.us_aqi: USAQI`, een numerieke US AQI en een actueel Unix-modeltijdstip. De gebouwde client is hierna rechtstreeks met een echte aiohttp-sessie tegen dezelfde bron getest. Er wordt uitsluitend een openbare stationcoördinaat gebruikt. De thuislocatie blijft lokaal. De aanvullende API wordt alleen na inschakelen van de optie aangeroepen.
+
+Het betreft modeldata, geen uitbreiding van het ILM-meetnet. De oorspronkelijke ILM-bron bevat geen volledige AQI en onvoldoende garantie op de vereiste historische gemiddelden voor een volledige US AQI-berekening. De API-bron berekent de modelindex uit haar eigen tijdreeksen; de integratie neemt die expliciet als modelindex over. Licentie van de modeldata: Open-Meteo / CAMS ENSEMBLE, CC BY 4.0; gratis API voor persoonlijk, niet-commercieel gebruik.
+
 - De [Home Assistant Air quality-documentatie](https://www.home-assistant.io/integrations/air_quality/) beschrijft sensorgebaseerde triggers en voorwaarden en noemt het een building block.
 - De [ontwikkelaarsdocumentatie](https://contributors.home-assistant.io/core/entities/air-quality/) markeert de oude `AirQualityEntity` als deprecated en beveelt losse sensoren met device classes aan.
 - De daadwerkelijk geïnstalleerde testversie Home Assistant 2026.10.4 bevat `air_quality/trigger.py`, `condition.py`, de PM25-drempeltrigger en overeenkomende sensordeviceclasses. Een echte automatisering met `air_quality.pm25_crossed_threshold` en `air_quality.is_pm25_value` is tegen de door de integratie geregistreerde sensor uitgevoerd: een update van 33.69 naar 40.0 overschreed de ingestelde drempel 35 en voerde de actie precies eenmaal uit.
