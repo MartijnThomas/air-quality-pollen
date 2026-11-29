@@ -62,6 +62,7 @@ async def test_options(hass, entry):
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options == {
+        "nl_weather_warnings": "",
         "scan_interval": 600,
         "max_age": 7200,
         "weather_aqi": False,

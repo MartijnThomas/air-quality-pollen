@@ -20,12 +20,13 @@
     "step": {
       "init": {
         "title": "Verversen en actualiteit",
-        "description": "De optionele AQI- en pollensensoren gebruiken Open-Meteo/CAMS-modeldata. Hiervoor worden de openbare coördinaten van het gekozen meetstation verstuurd, nooit je thuislocatie. Gratis voor persoonlijk, niet-commercieel gebruik. Activeer alleen de gewenste opties. Pollen koppel je via de actie 'Export HaCasa pollen configuration' en HaCasa-instellingen > Importeren. Waarden voor interval en meetleeftijd zijn seconden.",
+        "description": "De optionele AQI- en pollensensoren gebruiken Open-Meteo/CAMS-modeldata. Hiervoor worden de openbare coördinaten van het gekozen meetstation verstuurd, nooit je thuislocatie. Gratis voor persoonlijk, niet-commercieel gebruik. Activeer alleen de gewenste opties. Pollen koppel je via de actie 'Export HaCasa pollen configuration' en HaCasa-instellingen > Importeren. Waarden voor interval en meetleeftijd zijn seconden. Voor KNMI-waarschuwingen kun je de bestaande NL Weather-tekstsensor met het alerts-attribuut kiezen. Dit zet alleen lokaal het formaat om; geen extra API of sleutels.",
         "data": {
           "scan_interval": "Verversinterval (300–3600 seconden)",
           "max_age": "Maximale meetleeftijd (3600–86400 seconden)",
           "weather_aqi": "US AQI voor HaCasa Weerinfo inschakelen (modeldata)",
-          "pollen": "Pollen voor HaCasa Weerinfo inschakelen (modeldata)"
+          "pollen": "Pollen voor HaCasa Weerinfo inschakelen (modeldata)",
+          "nl_weather_warnings": "NL Weather-waarschuwingssensor voor HaCasa (— = uit)"
         }
       }
     }
@@ -67,6 +68,9 @@
       },
       "pollen_ragweed_concentration": {
         "name": "Pollen ambrosia concentratie (model)"
+      },
+      "knmi_warnings": {
+        "name": "KNMI-waarschuwingen voor HaCasa"
       }
     }
   },

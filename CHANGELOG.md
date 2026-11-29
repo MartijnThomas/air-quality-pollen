@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 1.3.0
+
+- Optionele lokale NL Weather/KNMI-waarschuwingskoppeling voor HaCasa Weerinfo.
+- Selecteer de bestaande tekstsensor met een `alerts`-lijst in de integratieopties. De nieuwe sensor biedt `warning_count` en de door de fork verwachte detailvelden.
+- Behoud van ernstcode, kleur, kop, tekst, begin- en eindtijd. Gebeurtenisgestuurde updates en elke minuut verlopen waarschuwingen filteren.
+- Onbeschikbare of ongeldige bron wordt niet als nulwaarschuwingen gepresenteerd. Geen extra API-verzoeken of sleutels.
+- Tests met Home Assistant en de echte waarschuwingsfuncties uit de HaCasa-fork.
+
 ## 1.2.0
 
 - Optionele pollenmodeldata voor els, berk, gras, bijvoet en ambrosia.

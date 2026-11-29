@@ -2,9 +2,15 @@
 
 Home Assistant custom integration voor openbare buitenluchtmetingen van het Regionaal Meetnet ILM2.0, via Eindhoven Open Data. Installatie en stationskeuze via de gebruikersinterface, zonder API-sleutel of YAML-configuratie.
 
-**Status:** versie 1.2.0. Deze repository kan als HACS custom repository worden toegevoegd. Een officiële HACS-listing is niet aangevraagd. Getest met Home Assistant 2026.10.4 / Python 3.14. Minimumversie: Home Assistant 2026.10.0.
+**Status:** versie 1.3.0. Deze repository kan als HACS custom repository worden toegevoegd. Een officiële HACS-listing is niet aangevraagd. Getest met Home Assistant 2026.10.4 / Python 3.14. Minimumversie: Home Assistant 2026.10.0.
 
-## Nieuw: pollen in HaCasa Weerinfo
+## Nieuw: NL Weather-waarschuwingen in HaCasa
+
+Versie 1.3.0 zet de bestaande **NL Weather/KNMI-waarschuwingssensor** lokaal om naar het formaat dat de HaCasa-fork verwacht. Kies de bron in de ILM-integratieopties en selecteer daarna **KNMI-waarschuwingen voor HaCasa** bij **Weerinfo: waarschuwingen**. Geen extra API-sleutels, YAML of configuratie-import nodig. Je bestaande NL Weather-weersverwachting blijft beschikbaar.
+
+**[Volledige instructies en uitleg over actieve lokale waarschuwingen](docs/NL_WEATHER_HACASA.md).** De overzichtskaart van NL Weather kan ook andere gebieden en toekomstige waarschuwingen tonen; de lokale tekstsensor bevat alleen waarschuwingen die de bron voor jouw ingestelde locatie doorgeeft.
+
+## Pollen in HaCasa Weerinfo
 
 Versie 1.2.0 voegt optionele modelvoorspellingen voor **els, berk, gras, bijvoet en ambrosia** toe. Elk type heeft een dagelijkse concentratie en een HaCasa-index voor vandaag en morgen. Schakel pollen in via de integratieopties. Koppel de indexsensoren via de meegeleverde exportactie en HaCasa-configuratie-import; de fork detecteert standaard alleen DWD automatisch. Je hoeft geen bestanden naar het Home Assistant-bestandssysteem te kopiëren.
 
@@ -54,6 +60,7 @@ Wanneer de catalogus niet bereikbaar is, blijft er een invoerveld voor een numer
 | US AQI (model), optioneel | `aqi` | index zonder eenheid |
 | Pollenconcentratie, vijf soorten, optioneel | geen | grains/m³ (daggemiddelde) |
 | Pollenindex, vijf soorten, optioneel | geen | schaal 0–3 met `state_tomorrow` |
+| KNMI-waarschuwingen voor HaCasa, optioneel | geen | aantal met `warning_count` en details |
 
 Alle ILM-meetentiteiten zijn via de device registry gegroepeerd onder **ILM [stationnummer]**. De optionele AQI krijgt een gekoppeld, afzonderlijk Weerinfo-apparaat om de bron duidelijk te onderscheiden. Concentraties gebruiken `state_class: measurement` voor geschiedenis en langetermijnstatistieken. Stationnummer en meetsoort vormen de stabiele unieke identificatie. Coördinaten veranderen volgens de bron soms door GPS; ze bepalen daarom nooit de apparaatidentiteit.
 

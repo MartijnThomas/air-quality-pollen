@@ -2,14 +2,16 @@
 
 Uitgevoerd op 28 november 2026 op macOS met Python 3.14.7, Home Assistant 2026.10.4 en pytest-homeassistant-custom-component 0.13.375.
 
-- **89 tests geslaagd** voor versie 1.2.0.
-- Gemeten dekking van `custom_components.ilm_eindhoven`: **97%** (469 statements, 13 niet uitgevoerd). De nieuwe AQI-module heeft 100% statementdekking.
+- **105 tests geslaagd** voor versie 1.3.0.
+- Gemeten dekking van `custom_components.ilm_eindhoven`: **97%** (560 statements, 15 niet uitgevoerd). De nieuwe AQI-module heeft 100% statementdekking.
 - Ruff-codecontrole en formatteringscontrole geslaagd.
 - Alle vijf JSON-bestanden geldig; Engelse vertaling gelijk aan `strings.json`.
 - Testnetwerk geblokkeerd met pytest-socket; API-responsen worden gecontroleerd gesimuleerd.
 - Afzonderlijke echte live API-test van de gebouwde client geslaagd: 21 stations en een actuele meetrij voor een gekozen station; zie `API_VALIDATION.md`.
 
 ## Functioneel gecontroleerd
+
+Nieuw in 1.3.0: NL Weather-waarschuwingen omzetten naar het HaCasa-formaat; meerdere ernstcodes, kleur en volgorde, tijdzones, geldige lege bron, verlopen en toekomstige items, ongeldige bronvelden, storingen zonder valse nulwaarschuwingen, bronwijzigingen, herstel, vervallen zonder bronupdate, unload en bronkeuze in de opties. De daadwerkelijke forkfuncties voor bronkeuze, waarschuwingenuitlezing en bannergegevens zijn daarnaast uitgevoerd met synthetische omgezette waarschuwingen.
 
 Nieuw in 1.2.0: pollenniveaus per soort, nul en ontbrekende data, daggemiddelden in plaats van piekwaarden, volledige kalenderdagen van 23/24/25 uur, verkeerd schema, ontbrekende morgenvoorspelling, standaard uit zonder API-call, bronstoringen en herstel, privacy van requests en een read-only HaCasa-export met werkelijke (ook hernoemde) sensor-ID's. De daadwerkelijke forkfuncties `outsideSources`, `pollenToday` en `POLLEN_WORD` zijn daarnaast uitgevoerd met 0–3-indices en `state_tomorrow`; de expliciete selectie werkt en nul/ontbrekende data worden door de fork verborgen.
 

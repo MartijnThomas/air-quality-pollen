@@ -41,6 +41,12 @@ De HaCasa-fork gebruikt automatisch het platform `dwd_pollenflug`, maar onderste
 
 De concentraties zijn CAMS-modeldata. Dashboardindices zijn afgeleid van [MeteoSwiss-grenzen voor dagelijkse gemiddelden](https://www.meteoswiss.admin.ch/dam/jcr:43b4f361-8bc1-4af7-a232-c126de0f2f80/Belastungsklassen-der-allergenen-Pollenarten_E.pdf), met hoog/zeer hoog samengevoegd. Deze indices worden niet als DWD- of Nederlandse gezondheidsindex aangeduid.
 
+## Aanvulling versie 1.3.0: NL Weather-waarschuwingen
+
+Op 29 november 2026 is de openbare NL Weather-broncode gecontroleerd. De tekstsensor publiceert een `alerts`-lijst met `code`, `headline`, `description`, `details`, `onset` en `expires`. Het bijbehorende datamodel gebruikt tekstvelden en tijdzonebewuste ISO-datums. `get_active_alerts` selecteert op begin/eindtijd en het lokale waarschuwingsgebied.
+
+De HaCasa-fork filtert haar keuzelijst op `warning_count` en leest losse `warning_N_*`-velden. De lokale adapter normaliseert daarom de bestaande Home Assistant-bron; er wordt geen extra KNMI-API benaderd. De echte forkfuncties `outsideSources`, `warnings` en `warningItem` zijn met de omgezette structuur uitgevoerd. Bron- en klokupdates zijn in Home Assistant getest. Persoonlijke NL Weather-instellingen, sleutels en echte lokale waarschuwingen van de gebruiker zijn niet opgehaald.
+
 ## Home Assistant en HaCasa
 
 ### Aanvulling versie 1.1.0

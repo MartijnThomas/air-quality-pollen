@@ -20,12 +20,13 @@
     "step": {
       "init": {
         "title": "Polling and freshness",
-        "description": "Optional AQI and pollen sensors use Open-Meteo/CAMS model data. This sends the public coordinates of the selected station, never your home location. Free for personal, non-commercial use. Enable only the desired options. Connect pollen using the 'Export HaCasa pollen configuration' action and HaCasa Settings > Import. Interval and age values are seconds.",
+        "description": "Optional AQI and pollen sensors use Open-Meteo/CAMS model data. This sends the public coordinates of the selected station, never your home location. Free for personal, non-commercial use. Enable only the desired options. Connect pollen using the 'Export HaCasa pollen configuration' action and HaCasa Settings > Import. Interval and age values are seconds. For KNMI warnings, select the existing NL Weather text sensor with an alerts attribute. This converts the format locally; no extra API or keys.",
         "data": {
           "scan_interval": "Polling interval (300–3600 seconds)",
           "max_age": "Maximum measurement age (3600–86400 seconds)",
           "weather_aqi": "Enable US AQI for HaCasa weather info (model data)",
-          "pollen": "Enable pollen for HaCasa weather info (model data)"
+          "pollen": "Enable pollen for HaCasa weather info (model data)",
+          "nl_weather_warnings": "NL Weather warning sensor for HaCasa (— = off)"
         }
       }
     }
@@ -67,6 +68,9 @@
       },
       "pollen_ragweed_concentration": {
         "name": "ragweed pollen concentration (model)"
+      },
+      "knmi_warnings": {
+        "name": "KNMI warnings for HaCasa"
       }
     }
   },
