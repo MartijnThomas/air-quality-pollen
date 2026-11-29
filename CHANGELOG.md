@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 2.0.1
+
+- Handleiding voor pollen via Kleenex en HaCasa Bridge 1.1.0 toegevoegd; bestaande pollenmodeldata blijven optioneel en achterwaarts compatibel.
+- Geen wijzigingen aan locatiekeuze, bronentiteiten of luchtkwaliteitsmetingen.
+
 ## 2.0.0 — Air Quality & Pollen
 
 - Repository en zichtbare integratienaam verbreed naar Air Quality & Pollen.

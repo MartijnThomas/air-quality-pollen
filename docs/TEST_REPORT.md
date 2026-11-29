@@ -1,6 +1,8 @@
-# Testverslag 2.0.0
+# Testverslag 2.0.1
 
 Getest met Python 3.14 en Home Assistant 2026.10.4.
+
+Voor 2.0.1 zijn alle 84 tests opnieuw geslaagd, evenals lint en opmaakcontrole. Deze versie wijzigt alleen de installatie-uitleg voor gebruik naast Kleenex en het versienummer; het datagedrag blijft gelijk aan 2.0.0.
 
 - **84 tests geslaagd**, **97%** statementdekking van de dataintegratie.
 - De tests blokkeren netwerktoegang.

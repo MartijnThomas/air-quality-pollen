@@ -67,6 +67,12 @@ Het zijn regionale modelvoorspellingen, geen lokale pollenmetingen. Dagen van 23
 
 ## Actualiteit en storingen
 
+### Meer pollensoorten via Kleenex
+
+Voor een breder aanbod soortspecifieke pollenwaarschuwingen kun je [Kleenex Pollen Radar](https://github.com/MarcoGos/kleenex_pollenradar) gebruiken, samen met [HaCasa Bridge 1.1.0 of nieuwer](https://github.com/MartijnThomas/hacasa-bridge#aanbevolen-voor-pollen-kleenex). De bridge gebruikt alle ingeschakelde pollengroepen en detailsoorten van de gekozen Kleenex-installatie, met behoud van de providerclassificatie. Het beschikbare aanbod verschilt per regio.
+
+Je hoeft deze integratie daarvoor niet te verwijderen: behoud ILM-luchtkwaliteit en eventueel AQI. Schakel alleen de optionele pollenmodeldata uit als je die niet meer gebruikt. Bestaande Open-Meteo-pollensensoren blijven ondersteund; er worden geen entiteiten of geschiedenis automatisch verwijderd. Kleenex' `ppm` is niet uitwisselbaar met de `grains/m³` van deze integratie, dus de bronnen worden niet vermengd.
+
 ILM-meetwaarden worden standaard maximaal drie uur oud geaccepteerd. Het verversinterval en de maximale meetleeftijd zijn instelbaar. Verbindingsfouten, ongeldige tijdstippen, te oude data en geheel ongeldige meetrijen maken de betrokken bron onbeschikbaar. Een mislukte eerste ILM-setup wordt automatisch opnieuw geprobeerd.
 
 Ontbrekende waarden zijn geen nul. Geldige nulwaarden blijven nul. Een ontbrekende losse stof maakt alleen die sensor onbeschikbaar. AQI en pollen hebben eigen coordinators, zodat een modelstoring de ILM-metingen niet uitschakelt. Er wordt geen oudere losse meetwaarde teruggezocht om een gat in de nieuwste rij te verbergen.
