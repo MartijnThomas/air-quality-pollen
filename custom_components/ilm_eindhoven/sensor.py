@@ -13,10 +13,9 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import CONF_WARNING_SOURCE, DATA_URL, DOMAIN
+from .aqi import AQISensor
+from .const import DATA_URL, DOMAIN
 from .pollen import SPECIES, PollenSensor
-from .warnings import NLWeatherWarningSensor
-from .weather_aqi import WeatherAQISensor
 
 SENSORS = (
     SensorEntityDescription(key="pm1", name="PM1", device_class=SensorDeviceClass.PM1),
@@ -35,15 +34,11 @@ SENSORS = (
 
 async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities(ILMSensor(entry.runtime_data, description) for description in SENSORS)
-    if source := entry.options.get(CONF_WARNING_SOURCE):
-        async_add_entities([NLWeatherWarningSensor(entry, source)])
-    if entry.runtime_data.weather_coordinator is not None:
-        async_add_entities([WeatherAQISensor(entry.runtime_data.weather_coordinator)])
+    if entry.runtime_data.aqi_coordinator is not None:
+        async_add_entities([AQISensor(entry.runtime_data.aqi_coordinator)])
     if entry.runtime_data.pollen_coordinator is not None:
         async_add_entities(
-            PollenSensor(entry.runtime_data.pollen_coordinator, species, level)
-            for species in SPECIES
-            for level in (False, True)
+            PollenSensor(entry.runtime_data.pollen_coordinator, species) for species in SPECIES
         )
 
 

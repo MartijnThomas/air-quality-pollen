@@ -1,19 +1,17 @@
-"""Daily model data, meaningful pollen levels and read-only HaCasa export."""
+"""Daily pollen concentration data independent of dashboard adapters."""
 
-import json
 from datetime import datetime, timedelta, timezone
 from unittest.mock import AsyncMock, MagicMock, patch
 from zoneinfo import ZoneInfo
 
 import aiohttp
 import pytest
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.ilm_eindhoven.api import ILMError
 from custom_components.ilm_eindhoven.const import DOMAIN
 from custom_components.ilm_eindhoven.diagnostics import async_get_config_entry_diagnostics
-from custom_components.ilm_eindhoven.pollen import SPECIES, PollenClient, parse_pollen, pollen_level
+from custom_components.ilm_eindhoven.pollen import SPECIES, PollenClient, parse_pollen
 
 
 def forecast(now, time_zone="Europe/Amsterdam"):
@@ -37,27 +35,6 @@ def forecast(now, time_zone="Europe/Amsterdam"):
 @pytest.fixture
 def pollen_data(now):
     return parse_pollen(forecast(now), now, "Europe/Amsterdam")
-
-
-@pytest.mark.parametrize(
-    "species,moderate,high",
-    [
-        ("alder", 11, 70),
-        ("birch", 11, 70),
-        ("grass", 20, 50),
-        ("mugwort", 6, 15),
-        ("ragweed", 6, 11),
-    ],
-)
-def test_species_specific_boundaries(species, moderate, high):
-    assert pollen_level(species, None) is None
-    assert pollen_level(species, 0) == 0
-    assert pollen_level(species, 0.1) == 1
-    assert pollen_level(species, moderate - 0.1) == 1
-    assert pollen_level(species, moderate) == 2
-    assert pollen_level(species, high - 0.1) == 2
-    assert pollen_level(species, high) == 3
-    assert pollen_level(species, high * 100) == 3
 
 
 def test_daily_mean_not_peak(now):
@@ -131,38 +108,22 @@ async def pollen_setup(hass, entry, pollen_data):
     await hass.async_block_till_done()
 
 
-async def test_entities_and_export_uses_renamed_ids(hass, entry, records, pollen_data):
+async def test_generic_concentrations(hass, entry, records, pollen_data):
     with patch(
         "custom_components.ilm_eindhoven.pollen.PollenClient.latest", return_value=pollen_data
     ):
         await pollen_setup(hass, entry, pollen_data)
         registry = er.async_get(hass)
         entities = er.async_entries_for_config_entry(registry, entry.entry_id)
-        assert len(entities) == 16
-        level_id = registry.async_get_entity_id("sensor", DOMAIN, "1001_pollen_grass_level")
-        state = hass.states.get(level_id)
-        assert float(state.state) == 1
-        assert state.attributes["state_tomorrow"] == 1
-        assert state.attributes["data_type"] == "model"
-        assert state.attributes.get("unit_of_measurement") is None
+        assert len(entities) == 11
         raw_id = registry.async_get_entity_id("sensor", DOMAIN, "1001_pollen_grass_concentration")
-        assert hass.states.get(raw_id).attributes["unit_of_measurement"] == "grains/m³"
-        registry.async_update_entity(level_id, new_entity_id="sensor.custom_grass_pollen")
-        await hass.async_block_till_done()
-        response = await hass.services.async_call(
-            DOMAIN,
-            "hacasa_pollen_config",
-            {"config_entry_id": entry.entry_id},
-            blocking=True,
-            return_response=True,
-        )
-        exported = json.loads(response["configuration"])
-        assert list(exported) == ["outPollen"]
-        assert len(exported["outPollen"]) == 5
-        assert "sensor.custom_grass_pollen" in exported["outPollen"]
-        assert raw_id not in exported["outPollen"]
+        state = hass.states.get(raw_id)
+        assert float(state.state) == 10
+        assert state.attributes["unit_of_measurement"] == "grains/m³"
+        assert state.attributes["concentration_tomorrow"] == 10
+        assert state.attributes["pollen_species"] == "grass"
+        assert not hass.services.has_service(DOMAIN, "hacasa_pollen_config")
         diagnostic = await async_get_config_entry_diagnostics(hass, entry)
-        assert diagnostic["pollen"]["forecast_date"] == pollen_data["date"]
         assert "latitude" not in str(diagnostic)
         assert await hass.config_entries.async_unload(entry.entry_id)
         await hass.async_block_till_done()
@@ -175,9 +136,7 @@ async def test_missing_tomorrow_not_presented_as_zero(hass, entry, records, poll
     ):
         await pollen_setup(hass, entry, pollen_data)
         registry = er.async_get(hass)
-        level_id = registry.async_get_entity_id("sensor", DOMAIN, "1001_pollen_grass_level")
         raw_id = registry.async_get_entity_id("sensor", DOMAIN, "1001_pollen_grass_concentration")
-        assert hass.states.get(level_id).state == "unavailable"
         assert float(hass.states.get(raw_id).state) == 10
 
 
@@ -188,7 +147,7 @@ async def test_pollen_outage_independent_and_recovers(hass, entry, records, poll
     ) as request:
         await pollen_setup(hass, entry, pollen_data)
         registry = er.async_get(hass)
-        level_id = registry.async_get_entity_id("sensor", DOMAIN, "1001_pollen_grass_level")
+        level_id = registry.async_get_entity_id("sensor", DOMAIN, "1001_pollen_grass_concentration")
         pm_id = registry.async_get_entity_id("sensor", DOMAIN, "1001_pm25")
         assert hass.states.get(level_id).state == "unavailable"
         assert float(hass.states.get(pm_id).state) == 33.69
@@ -196,20 +155,7 @@ async def test_pollen_outage_independent_and_recovers(hass, entry, records, poll
         request.return_value = pollen_data
         await entry.runtime_data.pollen_coordinator.async_refresh()
         await hass.async_block_till_done()
-        assert float(hass.states.get(level_id).state) == 1
-
-
-async def test_export_requires_enabled_entry(hass, entry, records):
-    assert await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    with pytest.raises(HomeAssistantError):
-        await hass.services.async_call(
-            DOMAIN,
-            "hacasa_pollen_config",
-            {"config_entry_id": entry.entry_id},
-            blocking=True,
-            return_response=True,
-        )
+        assert float(hass.states.get(level_id).state) == 10
 
 
 async def test_request_coordinates_and_failure(now):

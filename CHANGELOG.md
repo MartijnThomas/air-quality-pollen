@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 2.0.0 — Air Quality & Pollen
+
+- Repository en zichtbare integratienaam verbreed naar Air Quality & Pollen.
+- Alleen databronnen: ILM-metingen, standaard US AQI en dagelijkse pollenconcentraties.
+- HaCasa-pollenindices, NL Weather-omzetting en exportactie verplaatst naar de zelfstandige HaCasa Bridge.
+- Bestaand Home Assistant-domein en bronentity-ID's behouden. Oude bronopties blijven bewaard voor de eenmalige bridge-import.
+- Algemene pollenattributen gebruiken `concentration_tomorrow`. Voor overstappen met behoud van adapter-ID's: zie de migratiehandleiding van HaCasa Bridge.
+
 ## 1.3.0
 
 - Optionele lokale NL Weather/KNMI-waarschuwingskoppeling voor HaCasa Weerinfo.

@@ -1,4 +1,4 @@
-"""CAMS pollen forecasts and daily dashboard levels, distinct from ILM measurements."""
+"""CAMS pollen concentration forecasts, independent of any dashboard."""
 
 import asyncio
 import logging
@@ -20,22 +20,7 @@ from .api import ILMError, number
 from .const import AQI_URL, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
-SPECIES = {
-    "alder": (11, 70),
-    "birch": (11, 70),
-    "grass": (20, 50),
-    "mugwort": (6, 15),
-    "ragweed": (6, 11),
-}
-THRESHOLD_SOURCE = "https://www.meteoswiss.admin.ch/dam/jcr:43b4f361-8bc1-4af7-a232-c126de0f2f80/Belastungsklassen-der-allergenen-Pollenarten_E.pdf"
-
-
-def pollen_level(species, value):
-    """Collapse daily MeteoSwiss high/very-high classes into dashboard level 3."""
-    if value is None:
-        return None
-    moderate, high = SPECIES[species]
-    return 0 if value == 0 else 1 if value < moderate else 2 if value < high else 3
+SPECIES = ("alder", "birch", "grass", "mugwort", "ragweed")
 
 
 def parse_pollen(payload, now, time_zone):
@@ -147,27 +132,24 @@ class PollenCoordinator(DataUpdateCoordinator):
 
 
 class PollenSensor(CoordinatorEntity, SensorEntity):
-    """Expose daily means separately from HaCasa-compatible indices."""
+    """Expose daily mean pollen concentrations with source metadata."""
 
     _attr_has_entity_name = True
-    _attr_attribution = (
-        "Open-Meteo / CAMS ENSEMBLE, CC BY 4.0; classification adapted from MeteoSwiss"
-    )
+    _attr_attribution = "Open-Meteo / CAMS ENSEMBLE, CC BY 4.0"
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_icon = "mdi:flower-pollen"
 
-    def __init__(self, coordinator, species, level):
+    def __init__(self, coordinator, species):
         super().__init__(coordinator)
         self.species = species
-        self.level = level
-        suffix = "level" if level else "concentration"
+        suffix = "concentration"
         self._attr_translation_key = f"pollen_{species}_{suffix}"
         self._attr_unique_id = f"{coordinator.station}_pollen_{species}_{suffix}"
-        self._attr_native_unit_of_measurement = None if level else "grains/m³"
-        self._attr_suggested_display_precision = 0 if level else 2
+        self._attr_native_unit_of_measurement = "grains/m³"
+        self._attr_suggested_display_precision = 2
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{coordinator.station}_weather")},
-            name=f"ILM {coordinator.station} Weerinfo",
+            name=f"Regio {coordinator.station} Modeldata",
             manufacturer="Open-Meteo / CAMS",
             model="CAMS Europe model",
             entry_type=DeviceEntryType.SERVICE,
@@ -187,7 +169,6 @@ class PollenSensor(CoordinatorEntity, SensorEntity):
             timedelta(0) <= age <= timedelta(hours=3)
             and data["date"] == day
             and values["today"] is not None
-            and (not self.level or values["tomorrow"] is not None)
         )
 
     @property
@@ -195,7 +176,7 @@ class PollenSensor(CoordinatorEntity, SensorEntity):
         if not self.coordinator.data:
             return None
         value = self.coordinator.data["species"][self.species]["today"]
-        return pollen_level(self.species, value) if self.level else value
+        return value
 
     @property
     def extra_state_attributes(self):
@@ -207,11 +188,5 @@ class PollenSensor(CoordinatorEntity, SensorEntity):
             "pollen_species": self.species,
             "forecast_date": data["date"] if data else None,
             "aggregation": "local calendar day mean",
-            "state_tomorrow": pollen_level(self.species, values["tomorrow"])
-            if self.level
-            else values["tomorrow"],
-            "classification": "MeteoSwiss-derived 0–3; high and very high merged"
-            if self.level
-            else None,
-            "threshold_source": THRESHOLD_SOURCE if self.level else None,
+            "concentration_tomorrow": values["tomorrow"],
         }

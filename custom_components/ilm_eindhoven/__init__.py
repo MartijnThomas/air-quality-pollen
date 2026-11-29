@@ -5,28 +5,22 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
 
-from .const import CONF_POLLEN, CONF_WEATHER_AQI, DOMAIN
+from .aqi import AQICoordinator
+from .const import CONF_AQI, CONF_POLLEN, DOMAIN
 from .coordinator import ILMCoordinator
 from .pollen import PollenCoordinator
-from .services import async_register_services
-from .weather_aqi import WeatherAQICoordinator
 
 PLATFORMS = [Platform.SENSOR]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-
-
-async def async_setup(hass: HomeAssistant, config) -> bool:
-    async_register_services(hass)
-    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = ILMCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
-    if entry.options.get(CONF_WEATHER_AQI, False):
-        coordinator.weather_coordinator = WeatherAQICoordinator(hass, entry, coordinator)
-        await coordinator.weather_coordinator.async_refresh()
+    if entry.options.get(CONF_AQI, False):
+        coordinator.aqi_coordinator = AQICoordinator(hass, entry, coordinator)
+        await coordinator.aqi_coordinator.async_refresh()
     if entry.options.get(CONF_POLLEN, False):
         coordinator.pollen_coordinator = PollenCoordinator(hass, entry, coordinator)
         await coordinator.pollen_coordinator.async_refresh()

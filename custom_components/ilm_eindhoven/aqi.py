@@ -1,4 +1,4 @@
-"""Optional CAMS model AQI for dashboards that require the US AQI scale."""
+"""Optional standardized CAMS US AQI model data."""
 
 import asyncio
 import logging
@@ -43,7 +43,7 @@ def parse_aqi(payload, now):
         raise ILMError("Unexpected AQI schema") from err
 
 
-class WeatherAQIClient:
+class AQIClient:
     """Query only the public station coordinates; never the HA home location."""
 
     def __init__(self, session):
@@ -72,13 +72,13 @@ class WeatherAQIClient:
         return parse_aqi(payload, now)
 
 
-class WeatherAQICoordinator(DataUpdateCoordinator):
+class AQICoordinator(DataUpdateCoordinator):
     """Keep optional model outages independent of station measurements."""
 
     def __init__(self, hass, entry, station_coordinator):
         self.station_coordinator = station_coordinator
         self.station = station_coordinator.station
-        self.client = WeatherAQIClient(async_get_clientsession(hass))
+        self.client = AQIClient(async_get_clientsession(hass))
         super().__init__(
             hass,
             _LOGGER,
@@ -96,7 +96,7 @@ class WeatherAQICoordinator(DataUpdateCoordinator):
             raise UpdateFailed(str(err)) from err
 
 
-class WeatherAQISensor(CoordinatorEntity, SensorEntity):
+class AQISensor(CoordinatorEntity, SensorEntity):
     """A real US AQI model value with explicit provenance."""
 
     _attr_has_entity_name = True
@@ -111,7 +111,7 @@ class WeatherAQISensor(CoordinatorEntity, SensorEntity):
         self._attr_unique_id = f"{coordinator.station}_weather_us_aqi"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{coordinator.station}_weather")},
-            name=f"ILM {coordinator.station} Weerinfo",
+            name=f"Regio {coordinator.station} Modeldata",
             manufacturer="Open-Meteo / CAMS",
             model="CAMS Europe model",
             entry_type=DeviceEntryType.SERVICE,

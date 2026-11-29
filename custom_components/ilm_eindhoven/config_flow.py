@@ -6,18 +6,16 @@ from datetime import timedelta
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
-from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.util import dt as dt_util
 
 from .api import ILMClient, ILMError, measurement, station_id
 from .const import (
+    CONF_AQI,
     CONF_INTERVAL,
     CONF_MAX_AGE,
     CONF_POLLEN,
     CONF_STATION,
-    CONF_WARNING_SOURCE,
-    CONF_WEATHER_AQI,
     DEFAULT_INTERVAL,
     DEFAULT_MAX_AGE,
     DOMAIN,
@@ -124,28 +122,16 @@ class ILMOptionsFlow(config_entries.OptionsFlow):
 
     async def async_step_init(self, user_input=None):
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
-        warning_sources = {"": "—"}
-        registry = er.async_get(self.hass)
-        for state in self.hass.states.async_all("sensor"):
-            entity = registry.async_get(state.entity_id)
-            if "alerts" in state.attributes or (
-                entity is not None
-                and entity.platform == "nl_weather"
-                and entity.translation_key == "weather_alert"
-            ):
-                warning_sources[state.entity_id] = state.name
-        current = self.config_entry.options.get(CONF_WARNING_SOURCE, "")
-        if current:
-            warning_sources.setdefault(current, current)
+            return self.async_create_entry(
+                title="", data={**self.config_entry.options, **user_input}
+            )
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
                 {
-                    vol.Optional(CONF_WARNING_SOURCE, default=current): vol.In(warning_sources),
                     vol.Optional(
-                        CONF_WEATHER_AQI,
-                        default=self.config_entry.options.get(CONF_WEATHER_AQI, False),
+                        CONF_AQI,
+                        default=self.config_entry.options.get(CONF_AQI, False),
                     ): bool,
                     vol.Optional(
                         CONF_POLLEN, default=self.config_entry.options.get(CONF_POLLEN, False)

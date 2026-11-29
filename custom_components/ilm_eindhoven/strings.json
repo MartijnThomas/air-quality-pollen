@@ -20,13 +20,12 @@
     "step": {
       "init": {
         "title": "Polling and freshness",
-        "description": "Optional AQI and pollen sensors use Open-Meteo/CAMS model data. This sends the public coordinates of the selected station, never your home location. Free for personal, non-commercial use. Enable only the desired options. Connect pollen using the 'Export HaCasa pollen configuration' action and HaCasa Settings > Import. Interval and age values are seconds. For KNMI warnings, select the existing NL Weather text sensor with an alerts attribute. This converts the format locally; no extra API or keys.",
+        "description": "Optional AQI and pollen model data come from Open-Meteo/CAMS using public station coordinates, never your home location. Free for personal, non-commercial use. Interval and age values are seconds.",
         "data": {
           "scan_interval": "Polling interval (300–3600 seconds)",
           "max_age": "Maximum measurement age (3600–86400 seconds)",
-          "weather_aqi": "Enable US AQI for HaCasa weather info (model data)",
-          "pollen": "Enable pollen for HaCasa weather info (model data)",
-          "nl_weather_warnings": "NL Weather warning sensor for HaCasa (— = off)"
+          "weather_aqi": "Enable US AQI model data",
+          "pollen": "Enable pollen concentrations and forecast"
         }
       }
     }
@@ -39,50 +38,20 @@
       "weather_aqi": {
         "name": "US AQI (model)"
       },
-      "pollen_alder_level": {
-        "name": "alder pollen level (model)"
-      },
       "pollen_alder_concentration": {
         "name": "alder pollen concentration (model)"
-      },
-      "pollen_birch_level": {
-        "name": "birch pollen level (model)"
       },
       "pollen_birch_concentration": {
         "name": "birch pollen concentration (model)"
       },
-      "pollen_grass_level": {
-        "name": "grass pollen level (model)"
-      },
       "pollen_grass_concentration": {
         "name": "grass pollen concentration (model)"
-      },
-      "pollen_mugwort_level": {
-        "name": "mugwort pollen level (model)"
       },
       "pollen_mugwort_concentration": {
         "name": "mugwort pollen concentration (model)"
       },
-      "pollen_ragweed_level": {
-        "name": "ragweed pollen level (model)"
-      },
       "pollen_ragweed_concentration": {
         "name": "ragweed pollen concentration (model)"
-      },
-      "knmi_warnings": {
-        "name": "KNMI warnings for HaCasa"
-      }
-    }
-  },
-  "services": {
-    "hacasa_pollen_config": {
-      "name": "Export HaCasa pollen configuration",
-      "description": "Returns JSON for HaCasa Settings > Import, using actual entity IDs. Does not change your dashboard.",
-      "fields": {
-        "config_entry_id": {
-          "name": "ILM station",
-          "description": "Choose the station with pollen enabled."
-        }
       }
     }
   }

@@ -20,10 +20,10 @@ async def async_get_config_entry_diagnostics(hass, entry):
         "age_seconds": (dt_util.utcnow() - data["timestamp"]).total_seconds() if data else None,
         "weather_aqi": {
             "source": "Open-Meteo / CAMS Europe (model)",
-            "last_update_success": coordinator.weather_coordinator.last_update_success,
-            "us_aqi": (coordinator.weather_coordinator.data or {}).get("us_aqi"),
+            "last_update_success": coordinator.aqi_coordinator.last_update_success,
+            "us_aqi": (coordinator.aqi_coordinator.data or {}).get("us_aqi"),
         }
-        if coordinator.weather_coordinator is not None
+        if coordinator.aqi_coordinator is not None
         else None,
         "pollen": {
             "source": "Open-Meteo / CAMS Europe (model)",
