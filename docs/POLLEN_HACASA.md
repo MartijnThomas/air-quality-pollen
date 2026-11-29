@@ -1,5 +1,3 @@
-# Verhuisd naar HaCasa Bridge
+# Pollen via Kleenex
 
-De pollenindices en HaCasa-configuratie-export zijn vanaf versie 2.0.0 verplaatst naar een zelfstandige integratie.
-
-Volg de [migratiehandleiding](https://github.com/MartijnThomas/hacasa-bridge/blob/main/docs/MIGRATION.md) en de [HaCasa Bridge-instructies](https://github.com/MartijnThomas/hacasa-bridge).
+De oude Open-Meteo-pollenbron is vanaf ILM Air Quality 3.0.0 verwijderd. HaCasa Bridge 2.0.0 ondersteunt uitsluitend Kleenex als pollenbron, met alle ingeschakelde detailsoorten. Volg de [overstapinstructies](https://github.com/MartijnThomas/hacasa-bridge/blob/main/docs/MIGRATION.md).

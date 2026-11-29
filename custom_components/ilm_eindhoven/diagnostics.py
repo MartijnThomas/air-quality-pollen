@@ -25,11 +25,4 @@ async def async_get_config_entry_diagnostics(hass, entry):
         }
         if coordinator.aqi_coordinator is not None
         else None,
-        "pollen": {
-            "source": "Open-Meteo / CAMS Europe (model)",
-            "last_update_success": coordinator.pollen_coordinator.last_update_success,
-            "forecast_date": (coordinator.pollen_coordinator.data or {}).get("date"),
-        }
-        if coordinator.pollen_coordinator is not None
-        else None,
     }

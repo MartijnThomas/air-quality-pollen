@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 3.0.0 — ILM Air Quality
+
+- Open-Meteo-pollenclient, concentratiesensoren en pollenoptie volledig verwijderd.
+- Zichtbare integratienaam vereenvoudigd; repository-URL, domein en bestaande ILM-/AQI-ID's blijven behouden.
+- Oude pollenoptie wordt bij configuratiemigratie verwijderd; geen automatische registry- of geschiedenisverwijdering.
+- Pollen uitsluitend via Kleenex en HaCasa Bridge 2.0.0; overstapinstructies en beperkingen verduidelijkt.
+
 ## 2.0.1
 
 - Handleiding voor pollen via Kleenex en HaCasa Bridge 1.1.0 toegevoegd; bestaande pollenmodeldata blijven optioneel en achterwaarts compatibel.

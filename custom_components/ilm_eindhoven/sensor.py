@@ -15,7 +15,6 @@ from homeassistant.util import dt as dt_util
 
 from .aqi import AQISensor
 from .const import DATA_URL, DOMAIN
-from .pollen import SPECIES, PollenSensor
 
 SENSORS = (
     SensorEntityDescription(key="pm1", name="PM1", device_class=SensorDeviceClass.PM1),
@@ -36,10 +35,6 @@ async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities(ILMSensor(entry.runtime_data, description) for description in SENSORS)
     if entry.runtime_data.aqi_coordinator is not None:
         async_add_entities([AQISensor(entry.runtime_data.aqi_coordinator)])
-    if entry.runtime_data.pollen_coordinator is not None:
-        async_add_entities(
-            PollenSensor(entry.runtime_data.pollen_coordinator, species) for species in SPECIES
-        )
 
 
 class ILMSensor(CoordinatorEntity, SensorEntity):

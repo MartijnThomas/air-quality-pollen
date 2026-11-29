@@ -20,12 +20,11 @@
     "step": {
       "init": {
         "title": "Verversen en actualiteit",
-        "description": "Optionele AQI- en pollenmodeldata komen van Open-Meteo/CAMS. Hiervoor worden alleen openbare meetstationcoördinaten gebruikt, nooit je thuislocatie. Gratis voor persoonlijk, niet-commercieel gebruik. Interval en meetleeftijd zijn seconden.",
+        "description": "Optionele US AQI-modeldata komen van Open-Meteo/CAMS op basis van openbare stationscoördinaten, nooit je thuislocatie. Gratis voor persoonlijk, niet-commercieel gebruik. Pollen worden afzonderlijk door Kleenex geleverd. Interval en leeftijd zijn in seconden.",
         "data": {
           "scan_interval": "Verversinterval (300–3600 seconden)",
           "max_age": "Maximale meetleeftijd (3600–86400 seconden)",
-          "weather_aqi": "US AQI-modeldata inschakelen",
-          "pollen": "Pollenconcentraties en verwachting inschakelen"
+          "weather_aqi": "US AQI-modeldata inschakelen"
         }
       }
     }
@@ -37,21 +36,6 @@
       },
       "weather_aqi": {
         "name": "US AQI (model)"
-      },
-      "pollen_alder_concentration": {
-        "name": "Pollen els concentratie (model)"
-      },
-      "pollen_birch_concentration": {
-        "name": "Pollen berk concentratie (model)"
-      },
-      "pollen_grass_concentration": {
-        "name": "Pollen gras concentratie (model)"
-      },
-      "pollen_mugwort_concentration": {
-        "name": "Pollen bijvoet concentratie (model)"
-      },
-      "pollen_ragweed_concentration": {
-        "name": "Pollen ambrosia concentratie (model)"
       }
     }
   }

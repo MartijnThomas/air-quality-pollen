@@ -14,7 +14,6 @@ from .const import (
     CONF_AQI,
     CONF_INTERVAL,
     CONF_MAX_AGE,
-    CONF_POLLEN,
     CONF_STATION,
     DEFAULT_INTERVAL,
     DEFAULT_MAX_AGE,
@@ -58,7 +57,7 @@ def station_current(row):
 class ILMConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Create one entry per fixed station."""
 
-    VERSION = 1
+    VERSION = 2
 
     def __init__(self):
         self._stations = None
@@ -123,7 +122,12 @@ class ILMOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
         if user_input is not None:
             return self.async_create_entry(
-                title="", data={**self.config_entry.options, **user_input}
+                title="",
+                data={
+                    key: value
+                    for key, value in {**self.config_entry.options, **user_input}.items()
+                    if key != "pollen"
+                },
             )
         return self.async_show_form(
             step_id="init",
@@ -132,9 +136,6 @@ class ILMOptionsFlow(config_entries.OptionsFlow):
                     vol.Optional(
                         CONF_AQI,
                         default=self.config_entry.options.get(CONF_AQI, False),
-                    ): bool,
-                    vol.Optional(
-                        CONF_POLLEN, default=self.config_entry.options.get(CONF_POLLEN, False)
                     ): bool,
                     vol.Required(
                         CONF_INTERVAL,

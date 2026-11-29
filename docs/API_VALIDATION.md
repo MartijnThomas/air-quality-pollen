@@ -1,3 +1,5 @@
+> Vanaf 3.0.0 is de pollenclient verwijderd. De hieronder beschreven pollencontrole betreft uitsluitend oudere releases, niet de huidige integratie. AQI en ILM blijven ondersteund.
+
 # Bronvalidatie
 
 De Eindhoven Open Data-API is op 28 november 2026 live gecontroleerd: het schema bevat `location`, `lossetimestamps_timestamp`, `pm1`, `pm25`, `pm10`, `no2`, `ufp`, tekstcoördinaten en `geopoint`. Drie pagina's leverden samen 212 meetrijen en 21 stations. Dit is een tijdgebonden snapshot, geen garantie op een constant aantal stations.

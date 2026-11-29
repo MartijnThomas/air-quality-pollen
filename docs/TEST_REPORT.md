@@ -1,16 +1,16 @@
-# Testverslag 2.0.1
+# Testverslag 3.0.0
 
-Getest met Python 3.14 en Home Assistant 2026.10.4.
+Getest met Python 3.14 en Home Assistant 2026.10.4, met geblokkeerde netwerktoegang.
 
-Voor 2.0.1 zijn alle 84 tests opnieuw geslaagd, evenals lint en opmaakcontrole. Deze versie wijzigt alleen de installatie-uitleg voor gebruik naast Kleenex en het versienummer; het datagedrag blijft gelijk aan 2.0.0.
+- **67 tests geslaagd**, **97%** statementdekking.
+- ILM en AQI behouden hun unieke ID's en bronlogica.
+- Geen pollenclient, coordinator, sensoren of pollenoptie meer.
+- Upgrade van een oudere configuratie met pollen ingeschakeld verwijdert de optie en start uitsluitend de ILM-aanvraag wanneer AQI uit staat.
+- Oude pollen-registryvermeldingen worden niet gewist of vervangen; de oude concentratie wordt niet meer als actieve sensor aangemaakt.
+- AQI-, API-, actualiteits-, stationkeuze-, config flow-, opties-, diagnostiek- en storingsscenario's blijven getest.
+- Oude NL Weather-broninstellingen blijven bewaard voor eenmalige bridge-import.
+- Toekomstige configuratieversies worden niet stilzwijgend teruggezet.
 
-- **84 tests geslaagd**, **97%** statementdekking van de dataintegratie.
-- De tests blokkeren netwerktoegang.
-- Meetwaarden, AQI en pollenconcentraties behouden hun oude unieke ID's.
-- De dataintegratie registreert geen HaCasa-exportactie en maakt geen HaCasa-indices of waarschuwingen meer.
-- Optiewijzigingen bewaren oude broninstellingen voor de eenmalige bridge-import.
-- Providerfouten, actualiteit, tijdzones, zomertijd, null en geldige nulwaarden zijn getest.
+De tests voor de verwijderde pollenclient zijn verwijderd; de zelfstandige HaCasa Bridge test nu uitsluitend Kleenex-pollen. Er is geen visuele test in de persoonlijke Home Assistant-installatie uitgevoerd.
 
-De zelfstandige HaCasa Bridge heeft een eigen testset, inclusief de migratie van entity-ID's, eigen namen en gebieden. Er is geen visuele test in een persoonlijke Home Assistant-installatie uitgevoerd.
-
-GitHub Actions voert tests, lint, hassfest en HACS-validatie uit. De Brands-controle blijft uitgezonderd voor custom-repositoryontwikkeling; officiële HACS-opname is niet aangevraagd.
+CI voert tests, lint, opmaakcontrole, hassfest en HACS-validatie uit. Brands en officiële HACS-opname zijn niet aangevraagd.

@@ -65,7 +65,6 @@ async def test_options(hass, entry):
         "scan_interval": 600,
         "max_age": 7200,
         "weather_aqi": False,
-        "pollen": False,
     }
 
 

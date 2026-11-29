@@ -1,111 +1,67 @@
-# Air Quality & Pollen
+# ILM Air Quality
 
-Home Assistant-integratie voor buitenluchtmetingen, gestandaardiseerde AQI en pollenconcentraties. De databronnen en sensorhistorie staan los van het gebruikte dashboard.
+Home Assistant-integratie voor Regionaal Meetnet ILM Eindhoven en optionele US AQI-modeldata. **Versie 3.0.0: de oude pollenbron is verwijderd.** Voor pollen gebruik je Kleenex Pollen Radar met HaCasa Bridge 2.0.0.
 
-**Versie 2.0.0.** Voorheen **Regionaal Meetnet ILM Eindhoven**, repository `ilm-eindhoven`. De zichtbare naam is veranderd; het technische Home Assistant-domein `ilm_eindhoven` blijft behouden om bestaande configuraties en entity-ID's niet te verbreken.
+Voorheen Air Quality & Pollen. De GitHub-URL blijft `MartijnThomas/air-quality-pollen` en het technische Home Assistant-domein blijft `ilm_eindhoven`. Hierdoor blijven bestaande installaties, luchtkwaliteitsentiteiten en hun geschiedenisverwijzingen bruikbaar. Alleen de zichtbare integratienaam wordt ILM Air Quality.
 
 ## Wat hoort waar?
 
-| Functie | Repository |
+| Functie | Integratie |
 | --- | --- |
-| ILM-metingen PM1, PM2.5, PM10, NO₂ en UFP | Deze repository |
-| Open-Meteo/CAMS US AQI en pollenconcentraties | Deze repository |
-| HaCasa-pollenindices en waarschuwingomzetting | [HaCasa Bridge](https://github.com/MartijnThomas/hacasa-bridge) |
-| HaCasa-configuratie-export en migratie van oude adapters | HaCasa Bridge |
+| PM1, PM2.5, PM10, NO₂, UFP en meettijd | ILM Air Quality |
+| Optionele US AQI van Open-Meteo/CAMS | ILM Air Quality |
+| Pollenvoorspellingen en soortspecifieke providerklassen | [Kleenex Pollen Radar / Scottex](https://github.com/MarcoGos/kleenex_pollenradar) |
+| Kleenex-pollen voor HaCasa, NL Weather-waarschuwingomzetting en export | [HaCasa Bridge](https://github.com/MartijnThomas/hacasa-bridge) |
 
-Deze integratie maakt geen HaCasa-specifieke indices of waarschuwingensensoren en schrijft geen dashboardinstellingen.
+Deze integratie bevat geen pollenclient, pollenoptie, pollenconcentraties of HaCasa-classificatie meer. Ook met een oude ingeschakelde pollenoptie worden na de upgrade geen pollen opgehaald.
 
 ## Installeren via HACS
 
 1. Open **HACS → menu → Custom repositories**.
 2. Voeg `https://github.com/MartijnThomas/air-quality-pollen` toe, categorie **Integration**.
-3. Download **Air Quality & Pollen** en herstart Home Assistant.
-4. Open **Instellingen → Apparaten & diensten → Integratie toevoegen → Air Quality & Pollen**.
-5. Bevestig het voorgeselecteerde ILM-station of kies een ander. Afstanden worden lokaal berekend vanaf de Home Assistant-thuislocatie.
-6. Schakel bij **Configureer/Opties** naar wens US AQI-modeldata en/of pollenconcentraties in.
+3. Download **ILM Air Quality** en herstart Home Assistant.
+4. Open **Instellingen → Apparaten & diensten → Integratie toevoegen → ILM Air Quality**.
+5. Bevestig het voorgeselecteerde station of kies een ander. Afstanden worden lokaal berekend vanaf je Home Assistant-locatie.
+6. Schakel eventueel bij **Configureer** de optionele US AQI-modeldata in.
 
-Minimum: Home Assistant 2026.10.0. Geen API-sleutel nodig voor de ondersteunde persoonlijke, niet-commerciële toepassing. HACS custom repository; officiële opname in de standaardcatalogus is niet aangevraagd.
+Minimum: Home Assistant 2026.10.0. Voor de ondersteunde persoonlijke, niet-commerciële toepassing is geen API-sleutel nodig. Dit is een HACS custom repository; officiële HACS-opname is niet aangevraagd. De historische repositorynaam met 'pollen' is behouden zodat bestaande HACS-installaties blijven werken.
 
-Handmatig installeren kan door alleen `custom_components/ilm_eindhoven` in de Home Assistant-configuratiemap te plaatsen en te herstarten.
+Handmatig installeren kan met uitsluitend `custom_components/ilm_eindhoven` in je Home Assistant-configuratiemap, gevolgd door een herstart. Voor HACS hoef je geen bestanden te uploaden.
 
-## Bestaande gebruikers: migratie naar twee integraties
+## Overstappen naar 3.0.0
 
-**Verwijder de bestaande ILM-configuratievermelding niet.** De GitHub-repository is hernoemd; de oude URL verwijst door. Meetwaarden, AQI en pollenconcentraties behouden hun bestaande unieke ID's en geschiedenis.
+**Verwijder je bestaande ILM-configuratievermelding niet.** Werk deze integratie en HaCasa Bridge bij en herstart Home Assistant. Zie [de migratiehandleiding](https://github.com/MartijnThomas/hacasa-bridge/blob/main/docs/MIGRATION.md).
 
-De HaCasa-functies zijn verplaatst naar **HaCasa Bridge**. Installeer die via HACS, werk deze databron bij naar 2.0.0 en herstart. Voeg daarna HaCasa Bridge toe en kies **Bestaande Air Quality & Pollen-installatie importeren**. Daarmee kunnen ook oude adapter-ID's, eigen namen en gebieden behouden blijven.
+- ILM-meetwaarden, AQI, stationkeuze en hun unieke ID's veranderen niet.
+- De oude pollenoptie wordt uit de configuratie verwijderd. De voormalige pollenconcentraties worden niet meer bijgewerkt en kunnen als niet-beschikbaar achterblijven.
+- Er worden geen historische meetgegevens gewist en geen oude entity-registryvermeldingen automatisch verwijderd. Opgeslagen geschiedenis blijft wel afhankelijk van de normale Home Assistant-bewaartermijn.
+- Kleenex krijgt eigen sensoren en eigen geschiedenis. Oude modelhistorie wordt niet hernoemd tot Kleenex-data.
+- Selecteer Kleenex in HaCasa Bridge en exporteer/importeer de nieuwe HaCasa-selectie. Pas eventuele eigen automatiseringen die oude pollen-ID's gebruiken zelf aan.
 
-**[Volg de volledige migratiehandleiding](https://github.com/MartijnThomas/hacasa-bridge/blob/main/docs/MIGRATION.md).** De oude pollenexportactie vervalt; de vervanger staat in HaCasa Bridge.
+## Waarom de oude pollenbron is verwijderd
 
-## Databronnen en dekking
+De oude Open-Meteo/CAMS-bron bood expliciete modelconcentraties in `grains/m³`, omgerekend naar volledige lokale daggemiddelden. Dat is een ander product dan Kleenex-providerklassen, maar geen lokale pollenmeting en geen noodzakelijk extra voor de gekozen HaCasa-Weerinfo-toepassing.
 
-### Regionaal Meetnet ILM Eindhoven
+Open-Meteo documenteert zes soorten (inclusief olijf); onze oude client gebruikte er vijf. Dat is geen route naar hetzelfde brede, dynamische soortenaanbod als Kleenex. Daarom behouden of verbreden we deze tweede pollenbron niet. Wie die specifieke modelconcentraties voor een eigen toepassing nodig heeft, moet daarvoor een afzonderlijke bron kiezen. Zie [Open-Meteo's pollenvelden](https://open-meteo.com/en/docs/air-quality-api).
 
-De publieke Eindhoven Open Data-feed levert fysieke concentratiemetingen per station. Een gedeelde coordinator haalt standaard elke 15 minuten de meest recente meetrij op; de bron beschrijft een uurlijkse publicatie. Per station ontstaan een apparaat en de volgende sensoren:
+## Databronnen en actualiteit
 
-| Sensor | Device class | Eenheid |
-| --- | --- | --- |
-| PM1 | `pm1` | μg/m³ |
-| PM2.5 | `pm25` | μg/m³ |
-| PM10 | `pm10` | μg/m³ |
-| NO₂ | `nitrogen_dioxide` | μg/m³ |
-| UFP | geen passende standaardklasse | particles/cm³ |
-| Meettijd | `timestamp`, diagnostiek | datum/tijd |
+De vaste openbare [Eindhoven-dataset](https://data.eindhoven.nl/explore/dataset/real-time-fijnstof-monitoring/) bevat regionale ILM-metingen. Stations worden opgehaald uit de API; er is geen vast voorkeursstation of woonadres ingebakken. De dichtstbijzijnde actuele bron wordt voorgeselecteerd, maar je bevestigt zelf het station. De meting is regionaal, niet een meting bij je huis.
 
-Alle pagina's van de beschikbare feed worden doorzocht. Het dichtstbijzijnde actuele station wordt voorgeselecteerd; de gebruiker bevestigt. Daarna blijft het station vast om locaties niet door dezelfde meetgeschiedenis te mengen. Meerdere stations worden als afzonderlijke configuratievermeldingen ondersteund.
+Er is één aanvraag per station per meetcyclus. Standaard verversen we iedere 900 seconden; meetwaarden mogen maximaal drie uur oud zijn. Interval en maximale leeftijd zijn instelbaar. De nieuwste rij bepaalt de waarden: ontbrekende stoffen worden niet uit oudere rijen aangevuld en zijn geen nul. Geldige nulwaarden blijven nul. UFP gebruikt `particles/cm³`; fijnstof en NO₂ gebruiken `µg/m³`.
 
-De generiekere naam betekent niet dat er wereldwijd ILM-stations bestaan. De ILM-bron blijft regionaal. Ook de optionele modeldata worden in deze versie opgehaald voor het gekozen openbare meetstation; een zelfstandige model-only-locatieconfiguratie is nog niet geïmplementeerd.
+De optionele US AQI wordt apart opgehaald bij [Open-Meteo/CAMS](https://open-meteo.com/en/docs/air-quality-api), is modeldata en wordt niet berekend door een ILM-fijnstofwaarde te hernoemen. Een storing van deze modelbron schakelt de ILM-metingen niet uit.
 
-### Open-Meteo/CAMS: AQI en pollen
+## Home Assistant, privacy en diagnostiek
 
-Optioneel, elk afzonderlijk standaard uit:
+De sensoren hebben passende device classes en `state_class: measurement`. Ze werken met geschiedenis, statistieken en het sensorgerichte Air quality-building block, zonder verouderde gecombineerde AirQualityEntity. Zie [het automatiseringsvoorbeeld](examples/automation.yaml). De HaCasa-fork gebruikt US AQI-grenzen; selecteer daarvoor de US AQI-sensor.
 
-- **US AQI (model):** een gestandaardiseerde, eenheidsloze AQI van de modelbron, niet berekend door een ILM-fijnstofwaarde te hernoemen.
-- **Pollenconcentraties:** els, berk, gras, bijvoet en ambrosia, in **grains/m³**, gemiddeld over de volledige lokale kalenderdag.
-- Pollenattributen: `pollen_species`, `forecast_date`, `aggregation: local calendar day mean` en **`concentration_tomorrow`**.
+Je thuiscoördinaten worden uitsluitend lokaal gebruikt om stations te rangschikken. Alleen bij expliciet ingeschakelde AQI worden openbare stationscoördinaten naar Open-Meteo gestuurd, niet je thuiscoördinaten. Geen woonadres, persoonlijke coördinaten of API-sleutels staan in deze repository.
 
-Het zijn regionale modelvoorspellingen, geen lokale pollenmetingen. Dagen van 23/24/25 uur worden correct behandeld. Morgenwaarden blijven ontbrekend wanneer de bron niet voldoende gegevens levert. Deze repository past geen gezondheids- of dashboardclassificatie toe. De 0–3-index en het attribuut `state_tomorrow` voor HaCasa staan in de bridge.
+Diagnostiek bevat bronstatus, station, meettijd, meetleeftijd, meetwaarden en eventuele AQI-status; geen thuiscoördinaten of configuratie-ID's. Het gekozen station kan wel iets over je regio zeggen.
 
-## Actualiteit en storingen
+## Tests en licentie
 
-### Meer pollensoorten via Kleenex
+Tests blokkeren netwerktoegang en controleren API/schema, paginering, actualiteit, stationkeuze, bronstoringen, AQI, registraties en migratie zonder pollenverzoeken. CI voert tests, lint, opmaakcontrole, hassfest en HACS-validatie uit. Alleen de Brands-controle blijft uitgezonderd voor custom-repositoryontwikkeling. Zie [testverslag](docs/TEST_REPORT.md).
 
-Voor een breder aanbod soortspecifieke pollenwaarschuwingen kun je [Kleenex Pollen Radar](https://github.com/MarcoGos/kleenex_pollenradar) gebruiken, samen met [HaCasa Bridge 1.1.0 of nieuwer](https://github.com/MartijnThomas/hacasa-bridge#aanbevolen-voor-pollen-kleenex). De bridge gebruikt alle ingeschakelde pollengroepen en detailsoorten van de gekozen Kleenex-installatie, met behoud van de providerclassificatie. Het beschikbare aanbod verschilt per regio.
-
-Je hoeft deze integratie daarvoor niet te verwijderen: behoud ILM-luchtkwaliteit en eventueel AQI. Schakel alleen de optionele pollenmodeldata uit als je die niet meer gebruikt. Bestaande Open-Meteo-pollensensoren blijven ondersteund; er worden geen entiteiten of geschiedenis automatisch verwijderd. Kleenex' `ppm` is niet uitwisselbaar met de `grains/m³` van deze integratie, dus de bronnen worden niet vermengd.
-
-ILM-meetwaarden worden standaard maximaal drie uur oud geaccepteerd. Het verversinterval en de maximale meetleeftijd zijn instelbaar. Verbindingsfouten, ongeldige tijdstippen, te oude data en geheel ongeldige meetrijen maken de betrokken bron onbeschikbaar. Een mislukte eerste ILM-setup wordt automatisch opnieuw geprobeerd.
-
-Ontbrekende waarden zijn geen nul. Geldige nulwaarden blijven nul. Een ontbrekende losse stof maakt alleen die sensor onbeschikbaar. AQI en pollen hebben eigen coordinators, zodat een modelstoring de ILM-metingen niet uitschakelt. Er wordt geen oudere losse meetwaarde teruggezocht om een gat in de nieuwste rij te verbergen.
-
-## Home Assistant en dashboards
-
-De sensoren gebruiken passende device classes en `state_class: measurement`. Hierdoor werken geschiedenis, langetermijnstatistieken en het sensorgerichte **Air quality** building block zonder een verouderde gecombineerde `AirQualityEntity`. Zie [het automatiseringsvoorbeeld](examples/automation.yaml).
-
-Gebruik de standaard sensoren rechtstreeks in een dashboard. Voor afwijkende invoerformaten van HaCasa staat de lokale omzetting in de afzonderlijke [HaCasa Bridge](https://github.com/MartijnThomas/hacasa-bridge).
-
-## Privacy en diagnostiek
-
-De thuiscoördinaten worden uitsluitend lokaal voor stationsafstanden gebruikt. Na expliciet inschakelen van modeldata worden openbare stationscoördinaten en het tijdzonegebied naar Open-Meteo gestuurd, nooit de thuiscoördinaten. Er staan geen woonadres, persoonlijke coördinaten of API-sleutels in deze repository.
-
-Diagnostiek bevat bronstatus, station, meettijd, meetleeftijd en meetwaarden; geen Home Assistant-thuiscoördinaten of configuratie-ID's. Het gekozen station kan wel iets over je regio zeggen.
-
-## Testen en onderhouden
-
-```sh
-python3.14 -m venv .venv
-.venv/bin/pip install -r requirements_test.txt
-.venv/bin/ruff check .
-.venv/bin/ruff format --check .
-.venv/bin/pytest --cov=custom_components.ilm_eindhoven --cov-report=term-missing
-```
-
-Netwerktoegang is in de tests geblokkeerd. API, schema, paginering, actualiteit, bronstoringen, config flow, opties, registraties, tijdzones en dagelijkse pollenaggregatie worden getest. Elke repository heeft eigen tests, HACS-validatie en hassfest. Brands is nog niet aangevraagd; de custom-repositoryworkflow slaat uitsluitend die controle over.
-
-## Licenties en bronnen
-
-Code: [MIT](LICENSE). ILM-data en metadata: **TNO / Gemeente Eindhoven**, CC BY-SA 4.0. Modeldata: **Open-Meteo / CAMS ENSEMBLE**, CC BY 4.0; de gratis API is voor persoonlijk, niet-commercieel gebruik. Er is geen officiële affiliatie met de bronhouders of Home Assistant.
-
-- [Eindhoven realtime dataset](https://data.eindhoven.nl/explore/dataset/real-time-fijnstof-monitoring/)
-- [TNO meetnetviewer](https://ilm2.site.dustmonitoring.nl/)
-- [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
-- [Open-Meteo-voorwaarden](https://open-meteo.com/en/terms)
+Code: [MIT](LICENSE). ILM-data: TNO / Gemeente Eindhoven, CC BY-SA 4.0. Model-AQI: Open-Meteo / CAMS ENSEMBLE, CC BY 4.0; de gratis API is voor persoonlijk, niet-commercieel gebruik. Geen officiële affiliatie met de bronhouders of Home Assistant.

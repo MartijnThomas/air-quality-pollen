@@ -20,12 +20,11 @@
     "step": {
       "init": {
         "title": "Polling and freshness",
-        "description": "Optional AQI and pollen model data come from Open-Meteo/CAMS using public station coordinates, never your home location. Free for personal, non-commercial use. Interval and age values are seconds.",
+        "description": "Optional US AQI model data come from Open-Meteo/CAMS using public station coordinates, never your home location. Free for personal, non-commercial use. Pollen are provided separately by Kleenex. Interval and age values are seconds.",
         "data": {
           "scan_interval": "Polling interval (300–3600 seconds)",
           "max_age": "Maximum measurement age (3600–86400 seconds)",
-          "weather_aqi": "Enable US AQI model data",
-          "pollen": "Enable pollen concentrations and forecast"
+          "weather_aqi": "Enable US AQI model data"
         }
       }
     }
@@ -37,21 +36,6 @@
       },
       "weather_aqi": {
         "name": "US AQI (model)"
-      },
-      "pollen_alder_concentration": {
-        "name": "alder pollen concentration (model)"
-      },
-      "pollen_birch_concentration": {
-        "name": "birch pollen concentration (model)"
-      },
-      "pollen_grass_concentration": {
-        "name": "grass pollen concentration (model)"
-      },
-      "pollen_mugwort_concentration": {
-        "name": "mugwort pollen concentration (model)"
-      },
-      "pollen_ragweed_concentration": {
-        "name": "ragweed pollen concentration (model)"
       }
     }
   }
